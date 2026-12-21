@@ -1,0 +1,20 @@
+{
+  "name": "RRR Tuk Taxi",
+  "short_name": "RRR Tuk Taxi",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e11d48",
+  "icons": [
+    {
+      "src": "IMG-20261221-WA3097.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "IMG-20261221-WA3097.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    }
+  ]
+}
