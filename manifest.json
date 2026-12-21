@@ -7,12 +7,12 @@
   "theme_color": "#e11d48",
   "icons": [
     {
-      "src": "IMG-20261221-WA3097.jpg",
+      "src": "app-icon-512png.jpg",
       "sizes": "512x512",
       "type": "image/jpeg"
     },
     {
-      "src": "IMG-20261221-WA3097.jpg",
+      "src": "app-icon-512png.jpg",
       "sizes": "192x192",
       "type": "image/jpeg"
     }
