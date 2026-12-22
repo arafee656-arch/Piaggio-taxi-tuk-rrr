@@ -3,499 +3,372 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RRR Tuk Taxi | Uber &amp; PickMe Style Booking</title>
+  <title>Piaggio Tuk Taxi Colombo &amp; Gampaha | RRR Tuk Taxi 24/7 (3D)</title>
 
   <link rel="icon" type="image/jpeg" href="app-icon-512png.jpg">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon png.jpg">
+  <link rel="shortcut icon" href="app-icon-512png.jpg">
   <link rel="apple-touch-icon" href="app-icon-512png.jpg">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. AAQ 4044.">
+  <meta name="theme-color" content="#e11d48">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="RRR Tuk Taxi">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <meta property="og:site_name" content="RRR Tuk Taxi Service">
+  <meta property="og:title" content="Piaggio Tuk Taxi Colombo &amp; Gampaha | RRR Tuk Service">
+  <meta property="og:description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. Safe, reliable tuk service. Call +94729997272 for instant booking.">
+  <meta property="og:image" content="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/app-icon-512png.jpg">
+  <meta property="og:url" content="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/">
+  <meta name="description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. Safe, fast, reliable tuk service. Call +94729997272 for instant booking.">
+  <meta name="keywords" content="Piaggio Three Wheeler, Tuk Taxi Colombo, Tuk Taxi Gampaha, Sri Lanka Taxi">
 
   <style>
     :root {
-      --black: #0b0b0d;
-      --card: #ffffff;
-      --soft: #f3f4f6;
-      --text: #111827;
-      --muted: #6b7280;
-      --accent: #eab308;
-      --wa: #22c55e;
-      --route: #2563eb;
+      --bg-1: #0b1020;
+      --bg-2: #171f38;
+      --card: rgba(255, 255, 255, 0.96);
+      --ink: #111827;
+      --muted: #4b5563;
+      --gold: #d4af37;
+      --red: #e11d48;
+      --blue: #2563eb;
+      --teal: #009688;
+      --wa: #25d366;
     }
 
     * { box-sizing: border-box; }
 
     body {
-      margin: 0;
       font-family: system-ui, -apple-system, Arial, sans-serif;
-      background: #111317;
-      color: var(--text);
-    }
-
-    .phone-shell {
-      max-width: 520px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: var(--soft);
-      position: relative;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    /* Simulated Map Header */
-    .map-stage {
-      position: relative;
-      height: 250px;
       background:
-        linear-gradient(180deg, rgba(11, 11, 13, 0.25), rgba(11, 11, 13, 0.65)),
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 36px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 36px),
-        linear-gradient(135deg, #1e293b, #0f172a);
-      overflow: hidden;
-      padding: 14px;
-      color: #fff;
-    }
-
-    .map-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .pill {
-      background: rgba(11, 11, 13, 0.8);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .route-svg {
-      position: absolute;
-      inset: 42px 24px 20px;
-      width: calc(100% - 48px);
-      height: 165px;
-      pointer-events: none;
-    }
-
-    .tuk-pin {
-      position: absolute;
-      right: 26%;
-      top: 46%;
-      background: var(--accent);
-      color: #000;
-      font-weight: 900;
-      font-size: 12px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-    }
-
-    /* Bottom Sheet */
-    .sheet {
-      background: var(--card);
-      border-radius: 24px 24px 0 0;
-      margin-top: -24px;
-      position: relative;
-      z-index: 3;
-      padding: 16px 16px 32px;
-    }
-
-    .handle {
-      width: 42px;
-      height: 5px;
-      background: #d1d5db;
-      border-radius: 999px;
-      margin: 0 auto 14px;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .brand-row img {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 2px solid var(--accent);
-    }
-
-    .route-box {
-      background: var(--soft);
-      border-radius: 16px;
-      padding: 10px 12px;
-      border: 1px solid #e5e7eb;
-    }
-
-    .route-line {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .dot.pickup { background: var(--route); }
-    .dot.drop { background: #111827; border-radius: 2px; }
-
-    .route-line input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      padding: 9px 4px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .divider {
-      height: 1px;
-      background: #e5e7eb;
-      margin: 4px 0 4px 20px;
-    }
-
-    .gps-btn {
-      margin-top: 8px;
-      width: 100%;
-      background: #fff;
-      border: 1px solid #d1d5db;
-      border-radius: 12px;
-      padding: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .section-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin: 16px 0 8px;
-    }
-
-    /* Ride Options (PickMe / Uber style) */
-    .rides {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .ride-option {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 14px;
-      border-radius: 16px;
-      border: 2px solid #e5e7eb;
-      background: #fff;
-      cursor: pointer;
-    }
-
-    .ride-option.active {
-      border-color: var(--black);
-      background: #fafafa;
-    }
-
-    .ride-left { display: flex; align-items: center; gap: 12px; }
-    .ride-icon { font-size: 26px; }
-    .ride-name { font-weight: 800; font-size: 14px; }
-    .ride-meta { font-size: 12px; color: var(--muted); }
-    .ride-tag { font-weight: 800; font-size: 12px; background: #fef9c3; padding: 5px 9px; border-radius: 999px; }
-
-    .cta-wa {
-      margin-top: 14px;
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 14px;
-      background: var(--black);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .cta-wa span { color: var(--wa); }
-
-    .call-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .call-btn {
+        radial-gradient(circle at 15% 10%, rgba(225, 29, 72, 0.25), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.28), transparent 42%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      color: var(--ink);
       text-align: center;
+      padding: 20px 14px 96px;
+      margin: 0;
+      perspective: 1400px;
+    }
+
+    .scene {
+      max-width: 540px;
+      margin: auto;
+      transform-style: preserve-3d;
+    }
+
+    /* 3D Tilt Card */
+    .card-3d {
+      background: var(--card);
+      padding: 22px 18px;
+      border-radius: 24px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, box-shadow 0.22s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--blue));
+    }
+
+    .logo-3d {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 22px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.28);
+      transform: translateZ(36px);
+      animation: float3d 4.2s ease-in-out infinite;
+    }
+
+    @keyframes float3d {
+      0%, 100% { transform: translateZ(34px) translateY(0px); }
+      50% { transform: translateZ(48px) translateY(-7px); }
+    }
+
+    .plate-3d {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 13px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      transform: translateZ(26px);
+    }
+
+    h1 { color: #111827; font-size: 24px; margin: 12px 0 4px; transform: translateZ(20px); }
+    h2, h3, h4 { color: #111827; margin: 16px 0 8px; transform: translateZ(14px); }
+    p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+    /* 3D Tactile Buttons */
+    .btn {
+      display: block;
+      background: linear-gradient(180deg, #0fb0a0, var(--teal));
+      color: #fff;
       text-decoration: none;
-      background: var(--soft);
-      color: var(--text);
-      border: 1px solid #d1d5db;
-      padding: 11px;
-      border-radius: 12px;
+      padding: 13px 16px;
+      margin: 10px 0;
+      border-radius: 16px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #07635a, 0 14px 24px rgba(0, 150, 136, 0.28);
+      transform: translateZ(18px);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn:active {
+      transform: translateZ(12px) translateY(5px);
+      box-shadow: 0 1px 0 #07635a, 0 6px 12px rgba(0, 150, 136, 0.22);
+    }
+
+    .btn.whatsapp {
+      background: linear-gradient(180deg, #34e577, var(--wa));
+      box-shadow: 0 6px 0 #168a42, 0 14px 24px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn.whatsapp:active {
+      box-shadow: 0 1px 0 #168a42, 0 6px 12px rgba(37, 211, 102, 0.22);
+    }
+
+    .areas-3d {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .areas-3d li {
+      background: linear-gradient(145deg, #ffffff, #eef2ff);
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
       font-weight: 700;
       font-size: 13px;
+      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.1);
+      transform: translateZ(14px);
     }
 
-    .driver-strip {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--soft);
-      padding: 12px;
-      border-radius: 16px;
-      margin-top: 14px;
-    }
-
-    .driver-strip img {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 2px solid var(--accent);
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .gallery-grid img {
+    .photo-3d {
       width: 100%;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 12px;
-    }
-
-    .review-card {
-      background: var(--soft);
-      padding: 14px;
-      border-radius: 16px;
+      max-width: 420px;
+      border-radius: 18px;
       margin-top: 14px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.22);
+      transform: translateZ(20px);
     }
 
-    .review-card input,
-    .review-card textarea {
+    .service-3d {
+      padding: 15px 12px;
+      margin: 10px 0;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+      transform: translateZ(12px);
+    }
+
+    .service-icon {
+      font-size: 40px;
+      display: inline-block;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.18));
+    }
+
+    .review-box input,
+    .review-box textarea {
       width: 100%;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 8px;
-      font-size: 13px;
+      padding: 11px;
+      margin: 8px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 14px;
       background: #fff;
     }
 
-    .review-card button {
-      margin-top: 8px;
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      padding: 11px;
-      background: var(--black);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
+    .footer {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #6b7280;
     }
 
-    .lang-row { display: flex; gap: 4px; }
-    .lang-chip {
-      border: none;
-      background: rgba(255,255,255,0.16);
+    .float-call, .float-wa {
+      position: fixed;
+      bottom: 18px;
+      z-index: 999;
       color: #fff;
-      padding: 5px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.28), 0 16px 28px rgba(0, 0, 0, 0.35);
     }
-    .lang-chip.active { background: var(--accent); color: #000; }
+
+    .float-call {
+      left: 16px;
+      background: #00c853;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-size: 15px;
+    }
+
+    .float-wa {
+      right: 16px;
+      background: #25d366;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
   </style>
 </head>
 <body>
-  <div class="phone-shell">
-    <div class="map-stage">
-      <div class="map-top">
-        <div class="pill">● RRR DISPATCH • 24/7</div>
-        <div class="lang-row">
-          <button type="button" class="lang-chip active" onclick="setLang('en', this)">EN</button>
-          <button type="button" class="lang-chip" onclick="setLang('si', this)">SI</button>
-          <button type="button" class="lang-chip" onclick="setLang('ta', this)">TA</button>
-        </div>
+  <div class="scene">
+    <div class="card-3d" data-tilt>
+      <img src="logo.jpg" alt="RRR Express Tuk Taxi Piaggio Service Colombo Gampaha" class="logo-3d">
+      <div class="plate-3d">PIAGGIO APE • AAQ 4044</div>
+      <h1>Online 🚖</h1>
+      <h1>Piaggio Tuk Taxi</h1>
+      <p>Colombo &amp; Gampaha - 24/7 Available</p>
+
+      <h3>Call Now</h3>
+      <a href="tel:+94729997272" class="btn">📞 CALL US - 072 999 7272</a>
+      <a href="tel:+94759997171" class="btn">📞 CALL US - 075 999 7171</a>
+      <a href="https://wa.me/94729997272" class="btn whatsapp">💬 WHATSAPP US</a>
+
+      <h3>Our Taxi Service Area</h3>
+      <ul class="areas-3d">
+        <li>Colombo</li>
+        <li>Pettah</li>
+        <li>Gampaha</li>
+        <li>Malwana</li>
+        <li>Minuwangoda</li>
+      </ul>
+
+      <div class="tuk-service-intro">
+        <p>Looking for a safe, friendly and reliable three-wheeler service in Sri Lanka? Book your trip now. You can travel anywhere from Colombo, Gampaha and surrounding areas.</p>
+        <p>You can use any transport service with confidence at any time, and I also offer luggage loading and delivery services.</p>
+        <p>We provide fast <strong>Colombo &amp; Gampaha tuk service</strong> 24/7. If you need a reliable <strong>Piaggio taxi</strong>,</p>
       </div>
 
-      <svg class="route-svg" viewBox="0 0 400 160" fill="none">
-        <path d="M50 125 C 140 125, 175 45, 345 38" stroke="#60a5fa" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8"/>
-        <circle cx="50" cy="125" r="8" fill="#2563eb" stroke="#fff" stroke-width="3"/>
-        <rect x="338" y="30" width="16" height="16" rx="3" fill="#eab308" stroke="#000" stroke-width="2"/>
-      </svg>
+      <p>Book your ride now!👇</p>
+      <a href="https://wa.me/94729997272" class="btn whatsapp">💬 WHATSAPP US</a>
 
-      <div class="tuk-pin">🛺 AAQ 4044 • ~4 min</div>
+      <h3>Taxi Details</h3>
+      <p>Piaggio - ape Tuk<br>Vehicle Registration: AAQ 4044</p>
+      <img src="tuk.jpg" alt="Red Blue Piaggio Auto RRR Tuk Taxi" class="photo-3d">
+      <img src="Screenshot_20261215_221605.JPG" alt="RRR Tuk Taxi New Photo 1" class="photo-3d">
+      <img src="Screenshot_20261215_221630.jpg" alt="RRR Tuk Taxi New Photo 2" class="photo-3d">
+
+      <h4>Driver Details</h4>
+      <p>Driver Name: MOHAMMAD RAAFI</p>
+      <p>Verified Driver</p>
+      <img src="driver.jpg" alt="Driver mohammad raafi" class="photo-3d" style="max-width:320px;">
+      <p>⭐️⭐️⭐️⭐️⭐️</p>
+
+      <!-- Our Services Start -->
+      <div class="card-3d" data-tilt style="margin-top:22px;">
+        <h2 style="text-align:center; color:#222;">Our Services ✨</h2>
+        <hr style="border:1px solid #d4af37; width:80%;">
+
+        <div class="service-3d">
+          <div class="service-icon">🕐</div>
+          <h3 style="margin:6px 0;">24x7 Service</h3>
+          <p>Don't panic yourself. We are here to provide 24x7 Tuk service in Colombo &amp; Gampaha.</p>
+        </div>
+
+        <div class="service-3d">
+          <div class="service-icon">💰</div>
+          <h3 style="margin:6px 0;">Price Transparency</h3>
+          <p>We offer a transparent service free of hidden charges. Price will be confirmed before your trip.</p>
+        </div>
+
+        <div class="service-3d">
+          <div class="service-icon">✈️</div>
+          <h3 style="margin:6px 0;">Airport Transfer</h3>
+          <p>Looking out for vehicles? We offer pick-up and drop-off services to Katunayake Airport for your convenience.</p>
+        </div>
+
+        <div class="service-3d">
+          <div class="service-icon">🧳</div>
+          <h3 style="margin:6px 0;">Baggage Transport</h3>
+          <p>We ensure to transport your baggage at our own risk. Luggage loading &amp; delivery service available.</p>
+        </div>
+
+        <div class="service-3d">
+          <div class="service-icon">🚖</div>
+          <h3 style="margin:6px 0;">City Transfer</h3>
+          <p>We take pride in our on-time performance. Colombo, Pettah, Gampaha, Malwana, Minuwangoda - Anywhere!</p>
+        </div>
+      </div>
+      <!-- Our Services End -->
+
+      <p>Follow and Book on Facebook<br><a href="https://www.facebook.com/share/14NfzwTxDWY/piaggio">facebook.com/piaggio</a></p>
+      <p>Thank you very much for following me.</p>
+      <div class="footer">© 2026 PIAGGIO TUK-TUK TAXI RRR | SRI LANKA</div>
     </div>
 
-    <div class="sheet">
-      <div class="handle"></div>
+    <!-- Reviews - PRIVATE: Submit only, no one can see others reviews -->
+    <div class="card-3d review-box" data-tilt>
+      <h2 style="text-align:center;">Share Your Reviews</h2>
+      <input type="text" id="name" placeholder="your name...">
+      <textarea id="message" rows="4" placeholder="your review..."></textarea>
+      <button type="button" onclick="submitReview()" class="btn" style="background:linear-gradient(180deg,#5a9bff,#4285f4);box-shadow:0 6px 0 #2358b5;">Submit</button>
+      <p id="review-status" style="text-align:center; color:#16a34a; font-weight:bold;">Thank you for your review! 🙏</p>
+    </div>
 
-      <div class="brand-row">
-        <img src="logo.jpg" alt="RRR Tuk Taxi">
-        <div>
-          <div id="app-title" style="font-weight:900;font-size:18px;">RRR Piaggio Tuk Taxi</div>
-          <div style="font-size:12px;color:var(--muted);">Colombo • Pettah • Gampaha • Malwana • Minuwangoda</div>
-        </div>
-      </div>
+    <!-- Sinhala Section Start -->
+    <div class="card-3d" data-tilt>
+      <h2 style="font-size:26px; color:#e11d48; margin:0;">ඔන්ලයින් ටුක් ටැක්සි 🚖</h2>
+      <p style="font-size:17px; font-weight:bold; color:#222; margin:6px 0;">කොළඹ සහ ගම්පහ - 24/7 ලබා ගත හැක</p>
+      <hr style="border:1px solid #d4af37; width:80%;">
 
-      <div class="route-box">
-        <div class="route-line">
-          <span class="dot pickup"></span>
-          <input id="pickup" type="text" placeholder="Enter pickup location (e.g. Malwana)">
-        </div>
-        <div class="divider"></div>
-        <div class="route-line">
-          <span class="dot drop"></span>
-          <input id="drop" type="text" placeholder="Where to? (e.g. Katunayake Airport)">
-        </div>
-      </div>
+      <p>ශ්‍රී ලංකාව තුළ ආරක්ෂිත, මිත්‍රශීලී සහ විශ්වාසදායක ත්‍රිරෝද රථ සේවාවක් සොයනවාද? දැන්ම ඔබේ ගමන වෙන්කරවා ගන්න. කොළඹ, ගම්පහ සහ අවට ප්‍රදේශවලින් ඕනෑම තැනකට ඔබට ගමන් කළ හැකිය.</p>
+      <p>ඕනෑම වේලාවක ඔබට විශ්වාසයෙන් අපගේ ප්‍රවාහන සේවාව භාවිතා කළ හැක. ගමන් මළු පැටවීමේ සහ බෙදා හැරීමේ සේවාවන් ද අපි පිරිනමන්නෙමු.</p>
+      <p>අපි කොළඹ සහ ගම්පහ තුළ වේගවත් ටුක් සේවාව 24/7 සපයන්නෙමු. විශ්වාසදායක පියාජියෝ කුලී රථයක් අවශ්‍ය නම්, දැන්ම අප අමතන්න!</p>
 
-      <button type="button" class="gps-btn" onclick="useGPS()">📍 Detect My Current Location (GPS)</button>
-      <div id="gps-note" style="font-size:11px;color:var(--muted);margin-top:4px;text-align:center;"></div>
+      <a href="https://wa.me/94729997272" class="btn whatsapp">💬 WHATSAPP US</a>
+    </div>
+    <!-- Sinhala Section End -->
 
-      <div class="section-title" id="choose-label">Choose Ride Type</div>
-      <div class="rides">
-        <div class="ride-option active" onclick="selectRide('RRR Tuk (Standard)', this)">
-          <div class="ride-left">
-            <span class="ride-icon">🛺</span>
-            <div>
-              <div class="ride-name">RRR Tuk</div>
-              <div class="ride-meta">City &amp; Pettah • Fast 24/7</div>
-            </div>
-          </div>
-          <span class="ride-tag">Negotiable</span>
-        </div>
-
-        <div class="ride-option" onclick="selectRide('Airport BIA Transfer', this)">
-          <div class="ride-left">
-            <span class="ride-icon">✈️</span>
-            <div>
-              <div class="ride-name">Airport Ride</div>
-              <div class="ride-meta">Katunayake pickup &amp; drop</div>
-            </div>
-          </div>
-          <span class="ride-tag">Pre-Confirm</span>
-        </div>
-
-        <div class="ride-option" onclick="selectRide('Baggage & Parcel', this)">
-          <div class="ride-left">
-            <span class="ride-icon">🧳</span>
-            <div>
-              <div class="ride-name">Baggage Express</div>
-              <div class="ride-meta">Loading &amp; safe delivery</div>
-            </div>
-          </div>
-          <span class="ride-tag">Safe</span>
-        </div>
-      </div>
-
-      <input id="rider-name" type="text" placeholder="Your name (optional)" style="width:100%;margin-top:10px;padding:11px;border:1px solid #d1d5db;border-radius:12px;font-size:13px;">
-
-      <button type="button" class="cta-wa" onclick="confirmRide()">
-        <span id="cta-text">Confirm on WhatsApp</span> • <span>AAQ 4044</span>
-      </button>
-
-      <div class="call-grid">
-        <a href="tel:+94729997272" class="call-btn">📞 072 999 7272</a>
-        <a href="tel:+94759997171" class="call-btn">📞 075 999 7171</a>
-      </div>
-
-      <div class="driver-strip">
-        <img src="driver.jpg" alt="Mohammad Raafi">
-        <div>
-          <div style="font-weight:800;font-size:14px;">MOHAMMAD RAAFI</div>
-          <div style="font-size:12px;color:var(--muted);">Verified Driver • ⭐️ 4.8 (15+ reviews)</div>
-        </div>
-      </div>
-
-      <div class="gallery-grid">
-        <img src="tuk.jpg" alt="Piaggio Tuk Taxi">
-        <img src="banner.jpg" alt="RRR Banner">
-        <img src="Screenshot_20261215_221605.JPG" alt="Photo 1">
-        <img src="Screenshot_20261215_221630.jpg" alt="Photo 2">
-      </div>
-
-      <div class="review-card">
-        <div style="font-weight:800;font-size:14px;">Private Rider Feedback</div>
-        <input id="rev-name" type="text" placeholder="Your name">
-        <textarea id="rev-msg" rows="2" placeholder="Your review (private)"></textarea>
-        <button type="button" onclick="submitReview()">Submit Feedback</button>
-        <div id="rev-status" style="font-size:12px;color:#15803d;margin-top:6px;text-align:center;"></div>
-      </div>
+    <div class="card-3d" data-tilt style="padding:12px;">
+      <img src="banner.jpg" alt="Piaggio Three Wheeler Taxi RRR" class="photo-3d" style="margin-top:0;">
     </div>
   </div>
 
+  <a href="tel:+94729997272" class="float-call">📞 Call Us</a>
+  <a href="https://wa.me/94729997272" class="float-wa">💬</a>
+
   <script>
-    let selectedRide = "RRR Tuk (Standard)";
-
-    const i18n = {
-      en: { title: "RRR Piaggio Tuk Taxi", choose: "Choose Ride Type", cta: "Confirm on WhatsApp" },
-      si: { title: "RRR පියාජියෝ ටුක් ටැක්සි", choose: "ගමන් වර්ගය තෝරන්න", cta: "WhatsApp මගින් තහවුරු කරන්න" },
-      ta: { title: "RRR பியாஜியோ டுக் டாக்ஸி", choose: "பயண வகையைத் தேர்ந்தெடுக்கவும்", cta: "WhatsApp-ல் உறுதிப்படுத்தவும்" }
-    };
-
-    function setLang(lang, el) {
-      document.querySelectorAll(".lang-chip").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-      document.getElementById("app-title").textContent = i18n[lang].title;
-      document.getElementById("choose-label").textContent = i18n[lang].choose;
-      document.getElementById("cta-text").textContent = i18n[lang].cta;
-    }
-
-    function selectRide(name, el) {
-      selectedRide = name;
-      document.querySelectorAll(".ride-option").forEach(r => r.classList.remove("active"));
-      el.classList.add("active");
-    }
-
-    function useGPS() {
-      const note = document.getElementById("gps-note");
-      if (!navigator.geolocation) {
-        note.textContent = "GPS not supported on this device.";
-        return;
-      }
-      note.textContent = "Detecting location...";
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          const { latitude, longitude } = pos.coords;
-          const mapLink = `https://maps.google.com/?q=${latitude.toFixed(5)},${longitude.toFixed(5)}`;
-          document.getElementById("pickup").value = mapLink;
-          note.textContent = "Location pin added to pickup.";
-        },
-        () => {
-          note.textContent = "Please allow location access or type pickup manually.";
-        }
-      );
-    }
-
-    function confirmRide() {
-      const pickup = document.getElementById("pickup").value.trim() || "Not specified";
-      const drop = document.getElementById("drop").value.trim() || "Not specified";
-      const name = document.getElementById("rider-name").value.trim() || "Guest";
-      const msg = encodeURIComponent(
-        `RRR Tuk Taxi Dispatch (AAQ 4044)\nRide: ${selectedRide}\nRider: ${name}\nPickup: ${pickup}\nDrop: ${drop}`
-      );
-      window.open(`https://wa.me/94729997272?text=${msg}`, "_blank", "noopener,noreferrer");
-    }
+    document.querySelectorAll("[data-tilt]").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "rotateX(0deg) rotateY(0deg)";
+      });
+    });
   </script>
 
   <script type="module">
@@ -515,24 +388,50 @@
     const db = getFirestore(app);
 
     window.submitReview = async function () {
-      const nameEl = document.getElementById("rev-name");
-      const msgEl = document.getElementById("rev-msg");
-      const statusEl = document.getElementById("rev-status");
+      const nameEl = document.getElementById("name");
+      const msgEl = document.getElementById("message");
+      const statusEl = document.getElementById("review-status");
       const name = nameEl.value.trim();
       const message = msgEl.value.trim();
       if (!name || !message) {
-        statusEl.textContent = "Please enter name and review.";
+        alert("Please enter both your name and review.");
         return;
       }
       try {
-        await addDoc(collection(db, "reviews"), { name, message, ride: selectedRide, time: new Date() });
+        await addDoc(collection(db, "reviews"), { name, message, time: new Date() });
         nameEl.value = "";
         msgEl.value = "";
-        statusEl.textContent = "Submitted privately 🙏";
-      } catch (e) {
-        statusEl.textContent = "Check Firebase appId config.";
+        statusEl.textContent = "Review submit ஆச்சு! 🙏";
+        alert("Review submit ஆச்சு!");
+      } catch (err) {
+        console.error(err);
+        alert("Failed to submit review. Check Firebase appId.");
       }
     };
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "RRR Tuk Taxi Service",
+    "image": "https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/logo.jpg",
+    "telephone": "+94729997272",
+    "priceRange": "Price will be determined by negotiation.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "18/A Raxapana",
+      "addressLocality": "Malwana",
+      "postalCode": "11670",
+      "addressRegion": "Western Province",
+      "addressCountry": "LK"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "15"
+    }
+  }
   </script>
 </body>
 </html>
