@@ -10,6 +10,11 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0f766e">
   <meta name="description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. Instant WhatsApp &amp; call booking.">
+  <meta property="og:site_name" content="RRR Tuk Taxi Service">
+  <meta property="og:title" content="RRR Tuk Taxi | 24/7 Piaggio Booking">
+  <meta property="og:description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. Call +94729997272 or book on WhatsApp.">
+  <meta property="og:image" content="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/app-icon-512png.jpg">
+  <meta property="og:url" content="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/">
 
   <style>
     :root {
@@ -225,9 +230,9 @@
     </section>
 
     <div class="lang-bar">
-      <button class="lang-btn active" onclick="setLang('en', this)">English</button>
-      <button class="lang-btn" onclick="setLang('si', this)">සිංහල</button>
-      <button class="lang-btn" onclick="setLang('ta', this)">தமிழ்</button>
+      <button type="button" class="lang-btn active" onclick="setLang('en', this)">English</button>
+      <button type="button" class="lang-btn" onclick="setLang('si', this)">සිංහල</button>
+      <button type="button" class="lang-btn" onclick="setLang('ta', this)">தமிழ்</button>
     </div>
 
     <section class="card">
@@ -236,7 +241,7 @@
         <input id="pickup" class="field" type="text" placeholder="Pickup location (e.g. Pettah, Malwana)" required>
         <input id="drop" class="field" type="text" placeholder="Drop location (e.g. Katunayake Airport)" required>
         <input id="customer-name" class="field" type="text" placeholder="Your name (optional)">
-        <button type="submit" class="btn wa">💬 Book on WhatsApp</button>
+        <button id="wa-submit-btn" type="submit" class="btn wa">💬 Book on WhatsApp</button>
       </form>
       <div class="actions" style="margin-top:10px;">
         <a href="tel:+94729997272" class="btn">📞 072 999 7272</a>
@@ -245,7 +250,7 @@
     </section>
 
     <section class="card">
-      <h3>Service Areas</h3>
+      <h3 id="area-heading">Service Areas</h3>
       <div class="chips">
         <span class="chip">Colombo</span>
         <span class="chip">Pettah</span>
@@ -256,7 +261,7 @@
     </section>
 
     <section class="card">
-      <h3>Our Services</h3>
+      <h3 id="services-heading">Our Services</h3>
       <div class="services">
         <div class="service-item"><span>🕐</span><strong>24/7 Rides</strong><small>Day &amp; night</small></div>
         <div class="service-item"><span>💰</span><strong>Clear Fare</strong><small>Confirmed upfront</small></div>
@@ -266,7 +271,7 @@
     </section>
 
     <section class="card">
-      <h3>Driver &amp; Vehicle</h3>
+      <h3 id="driver-heading">Driver &amp; Vehicle</h3>
       <div class="driver-box">
         <img src="driver.jpg" alt="Mohammad Raafi">
         <div>
@@ -284,17 +289,17 @@
     </section>
 
     <section class="card">
-      <h3>Share Private Review</h3>
+      <h3 id="review-heading">Share Private Review</h3>
       <input id="name" class="field" type="text" placeholder="Your name...">
       <textarea id="message" class="field" rows="3" placeholder="Your review..."></textarea>
-      <button onclick="submitReview()" class="btn" style="width:100%;">Submit Review</button>
+      <button id="review-submit-btn" type="button" onclick="submitReview()" class="btn" style="width:100%;">Submit Review</button>
       <p id="review-status" style="text-align:center; color:#0f766e; font-weight:600; margin:10px 0 0;"></p>
     </section>
   </main>
 
   <div class="sticky-bar">
     <a href="tel:+94729997272" class="btn">📞 Call</a>
-    <a href="https://wa.me/94729997272" class="btn wa" style="grid-column:auto;">💬 WhatsApp</a>
+    <a href="https://wa.me/94729997272" target="_blank" rel="noopener noreferrer" class="btn wa" style="grid-column:auto;">💬 WhatsApp</a>
   </div>
 
   <script>
@@ -302,26 +307,51 @@
       en: {
         title: "RRR Piaggio Tuk Taxi",
         sub: "Colombo & Gampaha • 24/7 Instant Service",
-        book: "Instant Ride Booking"
+        book: "Instant Ride Booking",
+        waBtn: "💬 Book on WhatsApp",
+        areas: "Service Areas",
+        services: "Our Services",
+        driver: "Driver & Vehicle",
+        review: "Share Private Review",
+        reviewBtn: "Submit Review"
       },
       si: {
         title: "RRR පියාජියෝ ටුක් ටැක්සි",
         sub: "කොළඹ සහ ගම්පහ • 24/7 සේවාව",
-        book: "ක්ෂණික වෙන්කිරීම"
+        book: "ක්ෂණික වෙන්කිරීම",
+        waBtn: "💬 WhatsApp මගින් වෙන්කරන්න",
+        areas: "සේවා ප්‍රදේශ",
+        services: "අපගේ සේවාවන්",
+        driver: "රියදුරු සහ රථය",
+        review: "පෞද්ගලික සමාලෝචනය",
+        reviewBtn: "සමාලෝචනය එවන්න"
       },
       ta: {
         title: "RRR பியாஜியோ டுக் டாக்ஸி",
         sub: "கொழும்பு & கம்பஹா • 24/7 சேவை",
-        book: "உடனடி முன்பதிவு"
+        book: "உடனடி முன்பதிவு",
+        waBtn: "💬 WhatsApp-ல் முன்பதிவு",
+        areas: "சேவைப் பகுதிகள்",
+        services: "எங்கள் சேவைகள்",
+        driver: "ஓட்டுநர் & வாகனம்",
+        review: "தனியார் கருத்து பகிரவும்",
+        reviewBtn: "கருத்தை அனுப்பவும்"
       }
     };
 
     function setLang(lang, el) {
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
       el.classList.add("active");
-      document.getElementById("hero-title").textContent = copy[lang].title;
-      document.getElementById("hero-sub").textContent = copy[lang].sub;
-      document.getElementById("book-heading").textContent = copy[lang].book;
+      const t = copy[lang];
+      document.getElementById("hero-title").textContent = t.title;
+      document.getElementById("hero-sub").textContent = t.sub;
+      document.getElementById("book-heading").textContent = t.book;
+      document.getElementById("wa-submit-btn").textContent = t.waBtn;
+      document.getElementById("area-heading").textContent = t.areas;
+      document.getElementById("services-heading").textContent = t.services;
+      document.getElementById("driver-heading").textContent = t.driver;
+      document.getElementById("review-heading").textContent = t.review;
+      document.getElementById("review-submit-btn").textContent = t.reviewBtn;
     }
 
     function bookViaWhatsApp(e) {
@@ -332,7 +362,7 @@
       const text = encodeURIComponent(
         `Hi RRR Tuk Taxi, I need a ride.\nName: ${name || "Guest"}\nPickup: ${pickup}\nDrop: ${drop}`
       );
-      window.open(`https://wa.me/94729997272?text=${text}`, "_blank");
+      window.open(`https://wa.me/94729997272?text=${text}`, "_blank", "noopener,noreferrer");
     }
   </script>
 
@@ -346,7 +376,7 @@
       projectId: "piaggio-tuk-reviews",
       storageBucket: "piaggio-tuk-reviews.appspot.com",
       messagingSenderId: "353021458919",
-      appId: "1:353021458919:web:18e6OeOeb9764f..."
+      appId: "1:353021458919:web:18e6OeOeb9764f..." // Firebase Console-லிருந்து முழு appId-ஐ மாற்றவும்
     };
 
     const app = initializeApp(firebaseConfig);
@@ -373,6 +403,30 @@
         statusEl.textContent = "Could not submit. Check Firebase config.";
       }
     };
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "RRR Tuk Taxi Service",
+    "image": "https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/logo.jpg",
+    "telephone": "+94729997272",
+    "priceRange": "Negotiable",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "18/A Raxapana",
+      "addressLocality": "Malwana",
+      "postalCode": "11670",
+      "addressRegion": "Western Province",
+      "addressCountry": "LK"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "15"
+    }
+  }
   </script>
 </body>
 </html>
