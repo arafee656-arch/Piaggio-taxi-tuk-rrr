@@ -3,270 +3,338 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Piaggio Tuk Taxi Colombo &amp; Gampaha | RRR Tuk Taxi 24/7</title>
+  <title>RRR Tuk Taxi | 24/7 Piaggio Booking (Colombo &amp; Gampaha)</title>
 
   <link rel="icon" type="image/jpeg" href="app-icon-512png.jpg">
-  <link rel="icon" type="image/png" sizes="48x48" href="favicon png.jpg">
-  <link rel="shortcut icon" href="app-icon-512png.jpg">
   <link rel="apple-touch-icon" href="app-icon-512png.jpg">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#e11d48">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="RRR Tuk Taxi">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-
-  <meta property="og:site_name" content="RRR Tuk Taxi Service">
-  <meta property="og:title" content="Piaggio Tuk Taxi Colombo &amp; Gampaha | RRR Tuk Service">
-  <meta property="og:description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. Safe, reliable tuk service. Call +94729997272 for instant booking.">
-  <meta property="og:image" content="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/app-icon-512png.jpg">
-  <meta property="og:url" content="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/">
-  <meta name="description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. Safe, fast, reliable tuk service. Call +94729997272 for instant booking.">
-  <meta name="keywords" content="Piaggio Three Wheeler, Tuk Taxi Colombo, Tuk Taxi Gampaha, Sri Lanka Taxi">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. Instant WhatsApp &amp; call booking.">
 
   <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d4af37;
+      --wa: #25d366;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #f8f6f2;
-      text-align: center;
-      padding: 20px;
       margin: 0;
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
     }
 
-    .container {
-      max-width: 500px;
-      margin: auto;
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e, #134e4a);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.25);
+    }
+
+    .hero img.logo {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
       background: #fff;
-      padding: 20px;
-      border-radius: 15px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     }
 
-    img.logo {
-      width: 100%;
-      max-width: 350px;
-      border-radius: 15px;
-      border: 3px solid #d4af37;
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    h1 {
-      color: #222;
-      font-size: 22px;
-      margin-top: 15px;
+    .lang-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 14px 0;
     }
 
-    p {
-      color: #444;
-      font-size: 16px;
-      line-height: 1.6;
+    .lang-btn {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .btn {
-      display: block;
-      background: #009688;
-      color: #fff;
-      text-decoration: none;
-      padding: 12px;
-      margin: 10px 0;
-      border-radius: 25px;
-      font-weight: bold;
-    }
-
-    .btn.whatsapp {
-      background: #25D366;
-    }
-
-    ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    ul li {
-      padding: 5px 0;
-    }
-
-    .footer {
-      margin-top: 20px;
-      font-size: 14px;
-      color: #777;
-    }
-
-    .review-box {
-      max-width: 600px;
-      margin: 30px auto;
-      background: #fff;
-      padding: 20px;
-      border-radius: 10px;
-    }
-
-    .review-box input,
-    .review-box textarea {
-      width: 100%;
-      padding: 10px;
-      margin: 8px 0;
-      border: 1px solid #ddd;
-      border-radius: 5px;
-      box-sizing: border-box;
-    }
-
-    .review-box button {
-      width: 100%;
-      padding: 10px;
-      background: #4285f4;
-      color: #fff;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    .float-call {
-      position: fixed;
-      bottom: 20px;
-      left: 15px;
-      z-index: 999;
-      background: #00c853;
-      color: #fff;
-      padding: 12px 16px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: bold;
-      font-family: Arial, sans-serif;
-      font-size: 15px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .float-wa {
-      position: fixed;
-      bottom: 15px;
-      right: 15px;
-      z-index: 999;
-      background: #25D366;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 12px;
       text-decoration: none;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      font-weight: 700;
+      color: #fff;
+      background: var(--primary);
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
     }
+
+    .btn.wa { background: var(--wa); grid-column: 1 / -1; }
+    .btn.secondary { background: #1f2937; }
+
+    .field {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .service-item {
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .service-item span { font-size: 24px; display: block; }
+    .service-item strong { display: block; margin-top: 6px; font-size: 14px; }
+    .service-item small { color: var(--muted); font-size: 12px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+    }
+
+    .driver-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .driver-box img {
+      width: 76px;
+      height: 76px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid #e5e7eb;
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    .sticky-bar .btn { flex: 1; margin: 0; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <img src="logo.jpg" alt="RRR Express Tuk Taxi Piaggio Service Colombo Gampaha" class="logo">
-    <h1>Online 🚖</h1>
-    <h1>Piaggio Tuk Taxi</h1>
-    <p>Colombo &amp; Gampaha - 24/7 Available</p>
+  <main class="app">
+    <section class="hero">
+      <img src="logo.jpg" alt="RRR Tuk Taxi Logo" class="logo">
+      <h1 id="hero-title" style="margin:12px 0 4px; font-size:24px;">RRR Piaggio Tuk Taxi</h1>
+      <p id="hero-sub" style="margin:0; opacity:0.92;">Colombo &amp; Gampaha • 24/7 Instant Service</p>
+      <div class="badge">Vehicle: AAQ 4044 • ⭐️ 4.8</div>
+    </section>
 
-    <h3>Call Now</h3>
-    <a href="tel:+94729997272" class="btn">📞 CALL US - 072 999 7272</a>
-    <a href="tel:+94759997171" class="btn">📞 CALL US - 075 999 7171</a>
-    <a href="https://wa.me/94729997272" class="btn whatsapp">💬 WHATSAPP US</a>
-
-    <h3>Our Taxi Service Area</h3>
-    <ul>
-      <li>Colombo</li>
-      <li>Pettah</li>
-      <li>Gampaha</li>
-      <li>Malwana</li>
-      <li>Minuwangoda</li>
-    </ul>
-
-    <div class="tuk-service-intro">
-      <p>Looking for a safe, friendly and reliable three-wheeler service in Sri Lanka? Book your trip now. You can travel anywhere from Colombo, Gampaha and surrounding areas.</p>
-      <p>You can use any transport service with confidence at any time, and I also offer luggage loading and delivery services.</p>
-      <p>We provide fast <strong>Colombo &amp; Gampaha tuk service</strong> 24/7. If you need a reliable <strong>Piaggio taxi</strong>,</p>
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('en', this)">English</button>
+      <button class="lang-btn" onclick="setLang('si', this)">සිංහල</button>
+      <button class="lang-btn" onclick="setLang('ta', this)">தமிழ்</button>
     </div>
 
-    <p>Book your ride now!👇</p>
-    <a href="https://wa.me/94729997272" class="btn whatsapp">💬 WHATSAPP US</a>
-
-    <h3>Taxi Details</h3>
-    <p>Piaggio - ape Tuk<br>Vehicle Registration: AAQ 4044</p>
-
-    <img src="tuk.jpg" alt="Red Blue Piaggio Auto RRR Tuk Taxi" style="width:100%; max-width:400px; border-radius:15px; margin-top:15px; border:2px solid #d4af37;">
-    <img src="Screenshot_20261215_221605.JPG" alt="RRR Tuk Taxi New Photo 1" style="width:100%; max-width:400px; border-radius:15px; margin-top:15px; border:2px solid #d4af37;">
-    <img src="Screenshot_20261215_221630.jpg" alt="RRR Tuk Taxi New Photo 2" style="width:100%; max-width:400px; border-radius:15px; margin-top:15px; border:2px solid #d4af37;">
-
-    <h4>Driver Details</h4>
-    <p>Driver Name: MOHAMMAD RAAFI</p>
-    <p>Verified Driver</p>
-    <img src="driver.jpg" alt="Driver mohammad raafi" style="width:100%; max-width:350px; border-radius:15px; border:3px solid #d4af37;">
-    <p>⭐️⭐️⭐️⭐️⭐️</p>
-
-    <!-- Our Services Start -->
-    <div class="container" style="max-width:500px; margin:20px auto; background:#fff; padding:20px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
-      <h2 style="text-align:center; color:#222;">Our Services ✨</h2>
-      <hr style="border:1px solid #d4af37; width:80%;">
-
-      <div style="padding:15px 0; border-bottom:1px solid #eee;">
-        <div style="font-size:45px;">🕐</div>
-        <h3 style="margin:5px 0;">24x7 Service</h3>
-        <p>Don't panic yourself. We are here to provide 24x7 Tuk service in Colombo &amp; Gampaha.</p>
+    <section class="card">
+      <h2 id="book-heading">Instant Ride Booking</h2>
+      <form onsubmit="bookViaWhatsApp(event)">
+        <input id="pickup" class="field" type="text" placeholder="Pickup location (e.g. Pettah, Malwana)" required>
+        <input id="drop" class="field" type="text" placeholder="Drop location (e.g. Katunayake Airport)" required>
+        <input id="customer-name" class="field" type="text" placeholder="Your name (optional)">
+        <button type="submit" class="btn wa">💬 Book on WhatsApp</button>
+      </form>
+      <div class="actions" style="margin-top:10px;">
+        <a href="tel:+94729997272" class="btn">📞 072 999 7272</a>
+        <a href="tel:+94759997171" class="btn secondary">📞 075 999 7171</a>
       </div>
+    </section>
 
-      <div style="padding:15px 0; border-bottom:1px solid #eee;">
-        <div style="font-size:45px;">💰</div>
-        <h3 style="margin:5px 0;">Price Transparency</h3>
-        <p>We offer a transparent service free of hidden charges. Price will be confirmed before your trip.</p>
+    <section class="card">
+      <h3>Service Areas</h3>
+      <div class="chips">
+        <span class="chip">Colombo</span>
+        <span class="chip">Pettah</span>
+        <span class="chip">Gampaha</span>
+        <span class="chip">Malwana</span>
+        <span class="chip">Minuwangoda</span>
       </div>
+    </section>
 
-      <div style="padding:15px 0; border-bottom:1px solid #eee;">
-        <div style="font-size:45px;">✈️</div>
-        <h3 style="margin:5px 0;">Airport Transfer</h3>
-        <p>Looking out for vehicles? We offer pick-up and drop-off services to Katunayake Airport for your convenience.</p>
+    <section class="card">
+      <h3>Our Services</h3>
+      <div class="services">
+        <div class="service-item"><span>🕐</span><strong>24/7 Rides</strong><small>Day &amp; night</small></div>
+        <div class="service-item"><span>💰</span><strong>Clear Fare</strong><small>Confirmed upfront</small></div>
+        <div class="service-item"><span>✈️</span><strong>Airport</strong><small>Katunayake transfer</small></div>
+        <div class="service-item"><span>🧳</span><strong>Baggage</strong><small>Loading &amp; delivery</small></div>
       </div>
+    </section>
 
-      <div style="padding:15px 0; border-bottom:1px solid #eee;">
-        <div style="font-size:45px;">🧳</div>
-        <h3 style="margin:5px 0;">Baggage Transport</h3>
-        <p>We ensure to transport your baggage at our own risk. Luggage loading &amp; delivery service available.</p>
+    <section class="card">
+      <h3>Driver &amp; Vehicle</h3>
+      <div class="driver-box">
+        <img src="driver.jpg" alt="Mohammad Raafi">
+        <div>
+          <strong>MOHAMMAD RAAFI</strong><br>
+          <small style="color:var(--muted);">Verified Driver • Piaggio Ape (AAQ 4044)</small><br>
+          <span>⭐️⭐️⭐️⭐️⭐️</span>
+        </div>
       </div>
-
-      <div style="padding:15px 0;">
-        <div style="font-size:45px;">🚖</div>
-        <h3 style="margin:5px 0;">City Transfer</h3>
-        <p>We take pride in our on-time performance. Colombo, Pettah, Gampaha, Malwana, Minuwangoda - Anywhere!</p>
+      <div class="gallery" style="margin-top:14px;">
+        <img src="tuk.jpg" alt="Piaggio Tuk Taxi">
+        <img src="banner.jpg" alt="RRR Tuk Banner">
+        <img src="Screenshot_20261215_221605.JPG" alt="Tuk Photo 1">
+        <img src="Screenshot_20261215_221630.jpg" alt="Tuk Photo 2">
       </div>
-    </div>
-    <!-- Our Services End -->
+    </section>
 
-    <p>Follow and Book on Facebook<br><a href="https://www.facebook.com/share/14NfzwTxDWY/piaggio">facebook.com/piaggio</a></p>
-    <p>Thank you very much for following me.</p>
-    <div class="footer">© 2026 PIAGGIO TUK-TUK TAXI RRR | SRI LANKA</div>
+    <section class="card">
+      <h3>Share Private Review</h3>
+      <input id="name" class="field" type="text" placeholder="Your name...">
+      <textarea id="message" class="field" rows="3" placeholder="Your review..."></textarea>
+      <button onclick="submitReview()" class="btn" style="width:100%;">Submit Review</button>
+      <p id="review-status" style="text-align:center; color:#0f766e; font-weight:600; margin:10px 0 0;"></p>
+    </section>
+  </main>
+
+  <div class="sticky-bar">
+    <a href="tel:+94729997272" class="btn">📞 Call</a>
+    <a href="https://wa.me/94729997272" class="btn wa" style="grid-column:auto;">💬 WhatsApp</a>
   </div>
 
-  <!-- Reviews - PRIVATE: Submit only, no one can see others reviews -->
-  <div class="review-box">
-    <h2 style="text-align:center;">Share Your Reviews</h2>
-    <input type="text" id="name" placeholder="your name...">
-    <textarea id="message" rows="4" placeholder="your review..."></textarea>
-    <button onclick="submitReview()">Submit</button>
-    <p id="review-status" style="text-align:center; color:#25D366; font-weight:bold;">Thank you for your review! 🙏</p>
-  </div>
+  <script>
+    const copy = {
+      en: {
+        title: "RRR Piaggio Tuk Taxi",
+        sub: "Colombo & Gampaha • 24/7 Instant Service",
+        book: "Instant Ride Booking"
+      },
+      si: {
+        title: "RRR පියාජියෝ ටුක් ටැක්සි",
+        sub: "කොළඹ සහ ගම්පහ • 24/7 සේවාව",
+        book: "ක්ෂණික වෙන්කිරීම"
+      },
+      ta: {
+        title: "RRR பியாஜியோ டுக் டாக்ஸி",
+        sub: "கொழும்பு & கம்பஹா • 24/7 சேவை",
+        book: "உடனடி முன்பதிவு"
+      }
+    };
 
-  <!-- Sinhala Section Start -->
-  <div class="container" style="max-width:500px; margin:20px auto; background:#fff; padding:20px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
-    <h2 style="font-size:28px; color:#e11d48; margin:0;">ඔන්ලයින් ටුක් ටැක්සි 🚖</h2>
-    <p style="font-size:18px; font-weight:bold; color:#222; margin:5px 0;">කොළඹ සහ ගම්පහ - 24/7 ලබා ගත හැක</p>
-    <hr style="border:1px solid #d4af37; width:80%;">
+    function setLang(lang, el) {
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("hero-title").textContent = copy[lang].title;
+      document.getElementById("hero-sub").textContent = copy[lang].sub;
+      document.getElementById("book-heading").textContent = copy[lang].book;
+    }
 
-    <p>ශ්‍රී ලංකාව තුළ ආරක්ෂිත, මිත්‍රශීලී සහ විශ්වාසදායක ත්‍රිරෝද රථ සේවාවක් සොයනවාද? දැන්ම ඔබේ ගමන වෙන්කරවා ගන්න. කොළඹ, ගම්පහ සහ අවට ප්‍රදේශවලින් ඕනෑම තැනකට ඔබට ගමන් කළ හැකිය.</p>
-    <p>ඕනෑම වේලාවක ඔබට විශ්වාසයෙන් අපගේ ප්‍රවාහන සේවාව භාවිතා කළ හැක. ගමන් මළු පැටවීමේ සහ බෙදා හැරීමේ සේවාවන් ද අපි පිරිනමන්නෙමු.</p>
-    <p>අපි කොළඹ සහ ගම්පහ තුළ වේගවත් ටුක් සේවාව 24/7 සපයන්නෙමු. විශ්වාසදායක පියාජියෝ කුලී රථයක් අවශ්‍ය නම්, දැන්ම අප අමතන්න!</p>
-
-    <a href="https://wa.me/94729997272" class="btn whatsapp" style="display:block; background:#25D366; color:#fff; text-decoration:none; padding:12px; margin:15px 0; border-radius:25px; font-weight:bold;">💬 WHATSAPP US</a>
-  </div>
-  <!-- Sinhala Section End -->
-
-  <img src="banner.jpg" alt="Piaggio Three Wheeler Taxi RRR" style="width:100%; border-radius:15px; margin-top:15px;">
-
-  <a href="tel:+94729997272" class="float-call">📞 Call Us</a>
-  <a href="https://wa.me/94729997272" class="float-wa">💬</a>
+    function bookViaWhatsApp(e) {
+      e.preventDefault();
+      const pickup = document.getElementById("pickup").value.trim();
+      const drop = document.getElementById("drop").value.trim();
+      const name = document.getElementById("customer-name").value.trim();
+      const text = encodeURIComponent(
+        `Hi RRR Tuk Taxi, I need a ride.\nName: ${name || "Guest"}\nPickup: ${pickup}\nDrop: ${drop}`
+      );
+      window.open(`https://wa.me/94729997272?text=${text}`, "_blank");
+    }
+  </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -285,57 +353,26 @@
     const db = getFirestore(app);
 
     window.submitReview = async function () {
-      const nameInput = document.getElementById("name");
-      const messageInput = document.getElementById("message");
+      const nameEl = document.getElementById("name");
+      const msgEl = document.getElementById("message");
       const statusEl = document.getElementById("review-status");
-
-      const name = nameInput.value.trim();
-      const message = messageInput.value.trim();
+      const name = nameEl.value.trim();
+      const message = msgEl.value.trim();
 
       if (!name || !message) {
-        alert("Please enter both your name and review.");
+        statusEl.textContent = "Please enter name and review.";
         return;
       }
 
       try {
-        await addDoc(collection(db, "reviews"), {
-          name,
-          message,
-          time: new Date()
-        });
-        nameInput.value = "";
-        messageInput.value = "";
-        statusEl.textContent = "Review submit ஆச்சு! 🙏";
-        alert("Review submit ஆச்சு!");
-      } catch (err) {
-        console.error(err);
-        alert("Failed to submit review. Please try again.");
+        await addDoc(collection(db, "reviews"), { name, message, time: new Date() });
+        nameEl.value = "";
+        msgEl.value = "";
+        statusEl.textContent = "Thank you! Review submitted 🙏";
+      } catch (e) {
+        statusEl.textContent = "Could not submit. Check Firebase config.";
       }
     };
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "RRR Tuk Taxi Service",
-    "image": "https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/logo.jpg",
-    "telephone": "+94729997272",
-    "priceRange": "Price will be determined by negotiation.",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "18/A Raxapana",
-      "addressLocality": "Malwana",
-      "postalCode": "11670",
-      "addressRegion": "Western Province",
-      "addressCountry": "LK"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "15"
-    }
-  }
   </script>
 </body>
 </html>
