@@ -3,26 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RRR Tuk Taxi | Dark Motorsport Edition (AAQ 4044)</title>
+  <title>RRR Tuk Taxi | Uber &amp; PickMe Style Booking</title>
 
   <link rel="icon" type="image/jpeg" href="app-icon-512png.jpg">
   <link rel="apple-touch-icon" href="app-icon-512png.jpg">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#09090b">
-  <meta name="description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. Vehicle AAQ 4044.">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. AAQ 4044.">
 
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #141418;
-      --surface-2: #1d1d24;
-      --border: rgba(255, 255, 255, 0.1);
-      --gold: #f5b942;
-      --red: #e11d48;
-      --blue: #2563eb;
+      --black: #0b0b0d;
+      --card: #ffffff;
+      --soft: #f3f4f6;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #eab308;
       --wa: #22c55e;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
+      --route: #2563eb;
     }
 
     * { box-sizing: border-box; }
@@ -30,436 +28,473 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Arial, sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(225, 29, 72, 0.18), transparent 45%),
-        radial-gradient(circle at top left, rgba(37, 99, 235, 0.18), transparent 45%),
-        var(--bg);
+      background: #111317;
       color: var(--text);
-      padding-bottom: 96px;
     }
 
-    .wrap {
-      max-width: 560px;
+    .phone-shell {
+      max-width: 520px;
       margin: 0 auto;
-      padding: 16px;
+      min-height: 100vh;
+      background: var(--soft);
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
     }
 
-    /* Top bar */
-    .topbar {
+    /* Simulated Map Header */
+    .map-stage {
+      position: relative;
+      height: 250px;
+      background:
+        linear-gradient(180deg, rgba(11, 11, 13, 0.25), rgba(11, 11, 13, 0.65)),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 36px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 36px),
+        linear-gradient(135deg, #1e293b, #0f172a);
+      overflow: hidden;
+      padding: 14px;
+      color: #fff;
+    }
+
+    .map-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pill {
+      background: rgba(11, 11, 13, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .route-svg {
+      position: absolute;
+      inset: 42px 24px 20px;
+      width: calc(100% - 48px);
+      height: 165px;
+      pointer-events: none;
+    }
+
+    .tuk-pin {
+      position: absolute;
+      right: 26%;
+      top: 46%;
+      background: var(--accent);
+      color: #000;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Bottom Sheet */
+    .sheet {
+      background: var(--card);
+      border-radius: 24px 24px 0 0;
+      margin-top: -24px;
+      position: relative;
+      z-index: 3;
+      padding: 16px 16px 32px;
+    }
+
+    .handle {
+      width: 42px;
+      height: 5px;
+      background: #d1d5db;
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
+    .brand-row img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
     }
 
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--wa);
-      box-shadow: 0 0 10px var(--wa);
+    .route-box {
+      background: var(--soft);
+      border-radius: 16px;
+      padding: 10px 12px;
+      border: 1px solid #e5e7eb;
     }
 
-    .lang-group {
+    .route-line {
       display: flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
+      align-items: center;
+      gap: 10px;
     }
 
-    .lang-btn {
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .dot.pickup { background: var(--route); }
+    .dot.drop { background: #111827; border-radius: 2px; }
+
+    .route-line input {
+      width: 100%;
       border: none;
       background: transparent;
-      color: var(--muted);
-      padding: 5px 10px;
-      border-radius: 999px;
+      padding: 9px 4px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e5e7eb;
+      margin: 4px 0 4px 20px;
+    }
+
+    .gps-btn {
+      margin-top: 8px;
+      width: 100%;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 9px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .lang-btn.active {
-      background: var(--gold);
-      color: #09090b;
-    }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      background: linear-gradient(155deg, rgba(29, 29, 36, 0.95), rgba(14, 14, 18, 0.98));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 22px;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--red), var(--gold), var(--blue));
-    }
-
-    .hero-top {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .hero img.logo {
-      width: 84px;
-      height: 84px;
-      border-radius: 20px;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      flex-shrink: 0;
-    }
-
-    .plate {
-      display: inline-block;
-      background: var(--gold);
-      color: #09090b;
-      font-weight: 900;
-      font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: 22px;
-      line-height: 1.2;
-    }
-
-    .hero p {
-      margin: 4px 0 0;
-      color: var(--muted);
+    .section-title {
       font-size: 13px;
-    }
-
-    /* Bento stats */
-    .bento {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-    }
-
-    .tile .num {
-      font-size: 18px;
       font-weight: 800;
-      color: var(--gold);
-    }
-
-    .tile .lbl {
-      font-size: 11px;
       color: var(--muted);
-      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 16px 0 8px;
     }
 
-    /* Booking card */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      margin-top: 12px;
-    }
-
-    .panel h2 {
-      margin: 0 0 10px;
-      font-size: 16px;
+    /* Ride Options (PickMe / Uber style) */
+    .rides {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ride-option {
+      display: flex;
       justify-content: space-between;
-    }
-
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .preset-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 11px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2px solid #e5e7eb;
+      background: #fff;
       cursor: pointer;
     }
 
-    .input {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 14px;
-      margin-bottom: 10px;
+    .ride-option.active {
+      border-color: var(--black);
+      background: #fafafa;
     }
 
-    .input::placeholder { color: var(--muted); }
+    .ride-left { display: flex; align-items: center; gap: 12px; }
+    .ride-icon { font-size: 26px; }
+    .ride-name { font-weight: 800; font-size: 14px; }
+    .ride-meta { font-size: 12px; color: var(--muted); }
+    .ride-tag { font-weight: 800; font-size: 12px; background: #fef9c3; padding: 5px 9px; border-radius: 999px; }
 
-    .btn {
+    .cta-wa {
+      margin-top: 14px;
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 13px;
+      padding: 14px;
+      background: var(--black);
+      color: #fff;
+      font-size: 15px;
       font-weight: 800;
-      font-size: 14px;
       cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
 
-    .btn-wa { background: var(--wa); color: #052e16; }
-    .btn-gold { background: var(--gold); color: #09090b; }
+    .cta-wa span { color: var(--wa); }
 
-    .row-2 {
+    .call-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
       margin-top: 10px;
     }
 
-    .btn-ghost {
-      background: var(--surface-2);
+    .call-btn {
+      text-align: center;
+      text-decoration: none;
+      background: var(--soft);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid #d1d5db;
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
     }
 
-    /* Swipe gallery */
-    .strip {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 4px;
-    }
-
-    .strip img {
-      flex: 0 0 76%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      scroll-snap-align: start;
-    }
-
-    .driver-card {
+    .driver-strip {
       display: flex;
       align-items: center;
-      gap: 14px;
-      background: var(--surface-2);
-      border-radius: 16px;
+      gap: 12px;
+      background: var(--soft);
       padding: 12px;
-      margin-bottom: 12px;
+      border-radius: 16px;
+      margin-top: 14px;
     }
 
-    .driver-card img {
-      width: 66px;
-      height: 66px;
-      border-radius: 14px;
+    .driver-strip img {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
       object-fit: cover;
-      border: 2px solid var(--gold);
+      border: 2px solid var(--accent);
     }
 
-    .areas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .areas span {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* Floating dock */
-    .dock {
-      position: fixed;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      width: min(530px, calc(100% - 24px));
-      background: rgba(20, 20, 24, 0.92);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 8px;
+    .gallery-grid {
       display: grid;
-      grid-template-columns: 1fr 1.3fr auto;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      z-index: 999;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      margin-top: 10px;
     }
 
-    .dock .btn { padding: 11px; border-radius: 14px; }
+    .gallery-grid img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .review-card {
+      background: var(--soft);
+      padding: 14px;
+      border-radius: 16px;
+      margin-top: 14px;
+    }
+
+    .review-card input,
+    .review-card textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .review-card button {
+      margin-top: 8px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      background: var(--black);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-row { display: flex; gap: 4px; }
+    .lang-chip {
+      border: none;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-chip.active { background: var(--accent); color: #000; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div class="brand-pill"><span class="live-dot"></span> 24/7 DISPATCH</div>
-      <div class="lang-group">
-        <button type="button" class="lang-btn active" onclick="switchLang('en', this)">EN</button>
-        <button type="button" class="lang-btn" onclick="switchLang('si', this)">SI</button>
-        <button type="button" class="lang-btn" onclick="switchLang('ta', this)">TA</button>
-      </div>
-    </div>
-
-    <section class="hero">
-      <div class="hero-top">
-        <img src="logo.jpg" alt="RRR Tuk Taxi" class="logo">
-        <div>
-          <div class="plate">AAQ 4044</div>
-          <h1 id="t-title">RRR Piaggio Tuk Taxi</h1>
-          <p id="t-sub">Colombo • Pettah • Gampaha • Malwana</p>
+  <div class="phone-shell">
+    <div class="map-stage">
+      <div class="map-top">
+        <div class="pill">● RRR DISPATCH • 24/7</div>
+        <div class="lang-row">
+          <button type="button" class="lang-chip active" onclick="setLang('en', this)">EN</button>
+          <button type="button" class="lang-chip" onclick="setLang('si', this)">SI</button>
+          <button type="button" class="lang-chip" onclick="setLang('ta', this)">TA</button>
         </div>
       </div>
-    </section>
 
-    <div class="bento">
-      <div class="tile"><div class="num">24/7</div><div class="lbl">Availability</div></div>
-      <div class="tile"><div class="num">4.8 ★</div><div class="lbl">15+ Riders</div></div>
-      <div class="tile"><div class="num">BIA</div><div class="lbl">Airport Drop</div></div>
+      <svg class="route-svg" viewBox="0 0 400 160" fill="none">
+        <path d="M50 125 C 140 125, 175 45, 345 38" stroke="#60a5fa" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8"/>
+        <circle cx="50" cy="125" r="8" fill="#2563eb" stroke="#fff" stroke-width="3"/>
+        <rect x="338" y="30" width="16" height="16" rx="3" fill="#eab308" stroke="#000" stroke-width="2"/>
+      </svg>
+
+      <div class="tuk-pin">🛺 AAQ 4044 • ~4 min</div>
     </div>
 
-    <section class="panel">
-      <h2><span id="t-book">Quick Dispatch</span> <span style="font-size:12px;color:var(--gold);">WhatsApp</span></h2>
-      <div class="presets">
-        <button type="button" class="preset-btn" onclick="fillRoute('Malwana', 'Colombo')">Malwana → Colombo</button>
-        <button type="button" class="preset-btn" onclick="fillRoute('Gampaha', 'Katunayake Airport')">Gampaha → Airport</button>
-        <button type="button" class="preset-btn" onclick="fillRoute('Pettah', 'Minuwangoda')">Pettah → Minuwangoda</button>
-      </div>
-      <form onsubmit="sendBooking(event)">
-        <input id="p-loc" class="input" type="text" placeholder="Pickup point" required>
-        <input id="d-loc" class="input" type="text" placeholder="Drop point" required>
-        <input id="p-name" class="input" type="text" placeholder="Your name (optional)">
-        <button id="t-send" type="submit" class="btn btn-wa">💬 Request Tuk Now</button>
-      </form>
-      <div class="row-2">
-        <a href="tel:+94729997272" class="btn btn-ghost">📞 072 999 7272</a>
-        <a href="tel:+94759997171" class="btn btn-ghost">📞 075 999 7171</a>
-      </div>
-    </section>
+    <div class="sheet">
+      <div class="handle"></div>
 
-    <section class="panel">
-      <h2 id="t-fleet">Fleet &amp; Driver</h2>
-      <div class="driver-card">
+      <div class="brand-row">
+        <img src="logo.jpg" alt="RRR Tuk Taxi">
+        <div>
+          <div id="app-title" style="font-weight:900;font-size:18px;">RRR Piaggio Tuk Taxi</div>
+          <div style="font-size:12px;color:var(--muted);">Colombo • Pettah • Gampaha • Malwana • Minuwangoda</div>
+        </div>
+      </div>
+
+      <div class="route-box">
+        <div class="route-line">
+          <span class="dot pickup"></span>
+          <input id="pickup" type="text" placeholder="Enter pickup location (e.g. Malwana)">
+        </div>
+        <div class="divider"></div>
+        <div class="route-line">
+          <span class="dot drop"></span>
+          <input id="drop" type="text" placeholder="Where to? (e.g. Katunayake Airport)">
+        </div>
+      </div>
+
+      <button type="button" class="gps-btn" onclick="useGPS()">📍 Detect My Current Location (GPS)</button>
+      <div id="gps-note" style="font-size:11px;color:var(--muted);margin-top:4px;text-align:center;"></div>
+
+      <div class="section-title" id="choose-label">Choose Ride Type</div>
+      <div class="rides">
+        <div class="ride-option active" onclick="selectRide('RRR Tuk (Standard)', this)">
+          <div class="ride-left">
+            <span class="ride-icon">🛺</span>
+            <div>
+              <div class="ride-name">RRR Tuk</div>
+              <div class="ride-meta">City &amp; Pettah • Fast 24/7</div>
+            </div>
+          </div>
+          <span class="ride-tag">Negotiable</span>
+        </div>
+
+        <div class="ride-option" onclick="selectRide('Airport BIA Transfer', this)">
+          <div class="ride-left">
+            <span class="ride-icon">✈️</span>
+            <div>
+              <div class="ride-name">Airport Ride</div>
+              <div class="ride-meta">Katunayake pickup &amp; drop</div>
+            </div>
+          </div>
+          <span class="ride-tag">Pre-Confirm</span>
+        </div>
+
+        <div class="ride-option" onclick="selectRide('Baggage & Parcel', this)">
+          <div class="ride-left">
+            <span class="ride-icon">🧳</span>
+            <div>
+              <div class="ride-name">Baggage Express</div>
+              <div class="ride-meta">Loading &amp; safe delivery</div>
+            </div>
+          </div>
+          <span class="ride-tag">Safe</span>
+        </div>
+      </div>
+
+      <input id="rider-name" type="text" placeholder="Your name (optional)" style="width:100%;margin-top:10px;padding:11px;border:1px solid #d1d5db;border-radius:12px;font-size:13px;">
+
+      <button type="button" class="cta-wa" onclick="confirmRide()">
+        <span id="cta-text">Confirm on WhatsApp</span> • <span>AAQ 4044</span>
+      </button>
+
+      <div class="call-grid">
+        <a href="tel:+94729997272" class="call-btn">📞 072 999 7272</a>
+        <a href="tel:+94759997171" class="call-btn">📞 075 999 7171</a>
+      </div>
+
+      <div class="driver-strip">
         <img src="driver.jpg" alt="Mohammad Raafi">
         <div>
-          <div style="font-weight:800;">MOHAMMAD RAAFI</div>
-          <div style="font-size:12px;color:var(--muted);">Verified Piaggio Ape Driver • Baggage Safe</div>
-          <div style="font-size:13px;margin-top:2px;">⭐️⭐️⭐️⭐️⭐️</div>
+          <div style="font-weight:800;font-size:14px;">MOHAMMAD RAAFI</div>
+          <div style="font-size:12px;color:var(--muted);">Verified Driver • ⭐️ 4.8 (15+ reviews)</div>
         </div>
       </div>
-      <div class="strip">
-        <img src="tuk.jpg" alt="Red Blue Piaggio Tuk">
+
+      <div class="gallery-grid">
+        <img src="tuk.jpg" alt="Piaggio Tuk Taxi">
         <img src="banner.jpg" alt="RRR Banner">
         <img src="Screenshot_20261215_221605.JPG" alt="Photo 1">
         <img src="Screenshot_20261215_221630.jpg" alt="Photo 2">
       </div>
-    </section>
 
-    <section class="panel">
-      <h2>Service Zones</h2>
-      <div class="areas">
-        <span>Colombo</span><span>Pettah</span><span>Gampaha</span><span>Malwana</span><span>Minuwangoda</span><span>Katunayake</span>
+      <div class="review-card">
+        <div style="font-weight:800;font-size:14px;">Private Rider Feedback</div>
+        <input id="rev-name" type="text" placeholder="Your name">
+        <textarea id="rev-msg" rows="2" placeholder="Your review (private)"></textarea>
+        <button type="button" onclick="submitReview()">Submit Feedback</button>
+        <div id="rev-status" style="font-size:12px;color:#15803d;margin-top:6px;text-align:center;"></div>
       </div>
-    </section>
-
-    <section class="panel">
-      <h2 id="t-rev">Private Feedback</h2>
-      <input id="rev-name" class="input" type="text" placeholder="Your name">
-      <textarea id="rev-msg" class="input" rows="3" placeholder="Write feedback (private)"></textarea>
-      <button type="button" onclick="saveFeedback()" class="btn btn-gold">Send Private Review</button>
-      <p id="rev-status" style="font-size:13px;color:var(--wa);text-align:center;margin:10px 0 0;"></p>
-    </section>
-  </div>
-
-  <div class="dock">
-    <a href="tel:+94729997272" class="btn btn-ghost">📞 Call</a>
-    <a href="https://wa.me/94729997272" target="_blank" rel="noopener noreferrer" class="btn btn-wa">💬 WhatsApp</a>
-    <button type="button" onclick="sharePage()" class="btn btn-gold" title="Share">↗</button>
+    </div>
   </div>
 
   <script>
-    const texts = {
-      en: { title: "RRR Piaggio Tuk Taxi", sub: "Colombo • Pettah • Gampaha • Malwana", book: "Quick Dispatch", send: "💬 Request Tuk Now", fleet: "Fleet & Driver", rev: "Private Feedback" },
-      si: { title: "RRR පියාජියෝ ටුක්", sub: "කොළඹ • පිටකොටුව • ගම්පහ • මල්වාන", book: "ක්ෂණික ඇණවුම", send: "💬 දැන්ම වෙන්කරන්න", fleet: "රථය සහ රියදුරු", rev: "පෞද්ගලික අදහස්" },
-      ta: { title: "RRR பியாஜியோ டுக்", sub: "கொழும்பு • பெட்டா • கம்பஹா • மல்வானா", book: "விரைவு முன்பதிவு", send: "💬 இப்போதே கேளுங்கள்", fleet: "வாகனம் & ஓட்டுநர்", rev: "தனியார் கருத்து" }
+    let selectedRide = "RRR Tuk (Standard)";
+
+    const i18n = {
+      en: { title: "RRR Piaggio Tuk Taxi", choose: "Choose Ride Type", cta: "Confirm on WhatsApp" },
+      si: { title: "RRR පියාජියෝ ටුක් ටැක්සි", choose: "ගමන් වර්ගය තෝරන්න", cta: "WhatsApp මගින් තහවුරු කරන්න" },
+      ta: { title: "RRR பியாஜியோ டுக் டாக்ஸி", choose: "பயண வகையைத் தேர்ந்தெடுக்கவும்", cta: "WhatsApp-ல் உறுதிப்படுத்தவும்" }
     };
 
-    function switchLang(lang, el) {
-      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+    function setLang(lang, el) {
+      document.querySelectorAll(".lang-chip").forEach(b => b.classList.remove("active"));
       el.classList.add("active");
-      const t = texts[lang];
-      document.getElementById("t-title").textContent = t.title;
-      document.getElementById("t-sub").textContent = t.sub;
-      document.getElementById("t-book").textContent = t.book;
-      document.getElementById("t-send").textContent = t.send;
-      document.getElementById("t-fleet").textContent = t.fleet;
-      document.getElementById("t-rev").textContent = t.rev;
+      document.getElementById("app-title").textContent = i18n[lang].title;
+      document.getElementById("choose-label").textContent = i18n[lang].choose;
+      document.getElementById("cta-text").textContent = i18n[lang].cta;
     }
 
-    function fillRoute(pickup, drop) {
-      document.getElementById("p-loc").value = pickup;
-      document.getElementById("d-loc").value = drop;
+    function selectRide(name, el) {
+      selectedRide = name;
+      document.querySelectorAll(".ride-option").forEach(r => r.classList.remove("active"));
+      el.classList.add("active");
     }
 
-    function sendBooking(e) {
-      e.preventDefault();
-      const p = document.getElementById("p-loc").value.trim();
-      const d = document.getElementById("d-loc").value.trim();
-      const n = document.getElementById("p-name").value.trim();
-      const msg = encodeURIComponent(`RRR Tuk Taxi (AAQ 4044) Request\nName: ${n || "Guest"}\nPickup: ${p}\nDrop: ${d}`);
-      window.open(`https://wa.me/94729997272?text=${msg}`, "_blank", "noopener,noreferrer");
-    }
-
-    async function sharePage() {
-      const url = window.location.href;
-      if (navigator.share) {
-        await navigator.share({ title: "RRR Tuk Taxi", url });
-      } else {
-        navigator.clipboard?.writeText(url);
-        alert("Link copied!");
+    function useGPS() {
+      const note = document.getElementById("gps-note");
+      if (!navigator.geolocation) {
+        note.textContent = "GPS not supported on this device.";
+        return;
       }
+      note.textContent = "Detecting location...";
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const { latitude, longitude } = pos.coords;
+          const mapLink = `https://maps.google.com/?q=${latitude.toFixed(5)},${longitude.toFixed(5)}`;
+          document.getElementById("pickup").value = mapLink;
+          note.textContent = "Location pin added to pickup.";
+        },
+        () => {
+          note.textContent = "Please allow location access or type pickup manually.";
+        }
+      );
+    }
+
+    function confirmRide() {
+      const pickup = document.getElementById("pickup").value.trim() || "Not specified";
+      const drop = document.getElementById("drop").value.trim() || "Not specified";
+      const name = document.getElementById("rider-name").value.trim() || "Guest";
+      const msg = encodeURIComponent(
+        `RRR Tuk Taxi Dispatch (AAQ 4044)\nRide: ${selectedRide}\nRider: ${name}\nPickup: ${pickup}\nDrop: ${drop}`
+      );
+      window.open(`https://wa.me/94729997272?text=${msg}`, "_blank", "noopener,noreferrer");
     }
   </script>
 
@@ -479,22 +514,22 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    window.saveFeedback = async function () {
+    window.submitReview = async function () {
       const nameEl = document.getElementById("rev-name");
       const msgEl = document.getElementById("rev-msg");
       const statusEl = document.getElementById("rev-status");
       const name = nameEl.value.trim();
       const message = msgEl.value.trim();
       if (!name || !message) {
-        statusEl.textContent = "Please fill both fields.";
+        statusEl.textContent = "Please enter name and review.";
         return;
       }
       try {
-        await addDoc(collection(db, "reviews"), { name, message, time: new Date() });
+        await addDoc(collection(db, "reviews"), { name, message, ride: selectedRide, time: new Date() });
         nameEl.value = "";
         msgEl.value = "";
         statusEl.textContent = "Submitted privately 🙏";
-      } catch (err) {
+      } catch (e) {
         statusEl.textContent = "Check Firebase appId config.";
       }
     };
