@@ -3,38 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RRR DISPATCH | Piaggio Tuk Taxi (AAQ 4044)</title>
+  <title>RRR Tuk Taxi | Dark Motorsport Edition (AAQ 4044)</title>
 
   <link rel="icon" type="image/jpeg" href="app-icon-512png.jpg">
   <link rel="apple-touch-icon" href="app-icon-512png.jpg">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#090d16">
-  <meta name="description" content="24/7 Piaggio Tuk Taxi Dispatch in Colombo & Gampaha. AAQ 4044.">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. Vehicle AAQ 4044.">
 
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --surface-2: #182234;
-      --line: rgba(255, 255, 255, 0.09);
-      --gold: #f5b700;
-      --red: #ef4444;
+      --bg: #09090b;
+      --surface: #141418;
+      --surface-2: #1d1d24;
+      --border: rgba(255, 255, 255, 0.1);
+      --gold: #f5b942;
+      --red: #e11d48;
+      --blue: #2563eb;
       --wa: #22c55e;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      font-family: system-ui, -apple-system, Arial, sans-serif;
       background:
-        radial-gradient(circle at 15% 0%, rgba(239, 68, 68, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 10%, rgba(245, 183, 0, 0.14), transparent 42%),
+        radial-gradient(circle at top right, rgba(225, 29, 72, 0.18), transparent 45%),
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.18), transparent 45%),
         var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
 
     .wrap {
@@ -43,46 +44,48 @@
       padding: 16px;
     }
 
+    /* Top bar */
     .topbar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      background: rgba(17, 24, 39, 0.85);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-      padding: 12px 14px;
-      border-radius: 16px;
+      margin-bottom: 14px;
     }
 
-    .live-dot {
+    .brand-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.4px;
-      text-transform: uppercase;
     }
 
-    .live-dot::before {
-      content: "";
-      width: 9px;
-      height: 9px;
+    .live-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--wa);
       box-shadow: 0 0 10px var(--wa);
     }
 
-    .lang-pills {
+    .lang-group {
       display: flex;
-      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
     }
 
-    .pill {
+    .lang-btn {
+      border: none;
       background: transparent;
       color: var(--muted);
-      border: 1px solid var(--line);
       padding: 5px 10px;
       border-radius: 999px;
       font-size: 12px;
@@ -90,132 +93,146 @@
       cursor: pointer;
     }
 
-    .pill.active {
+    .lang-btn.active {
       background: var(--gold);
-      color: #090d16;
-      border-color: var(--gold);
+      color: #09090b;
     }
 
-    .banner-card {
-      margin-top: 14px;
-      background: linear-gradient(145deg, #131c2e, #0d1320);
-      border: 1px solid rgba(245, 183, 0, 0.28);
-      border-radius: 22px;
-      padding: 18px;
-      display: grid;
-      grid-template-columns: 92px 1fr;
-      gap: 14px;
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(155deg, rgba(29, 29, 36, 0.95), rgba(14, 14, 18, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--blue));
+    }
+
+    .hero-top {
+      display: flex;
       align-items: center;
+      gap: 16px;
     }
 
-    .banner-card img {
-      width: 92px;
-      height: 92px;
-      border-radius: 18px;
+    .hero img.logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
       object-fit: cover;
       border: 2px solid var(--gold);
+      flex-shrink: 0;
     }
 
     .plate {
       display: inline-block;
-      background: linear-gradient(90deg, var(--red), #991b1b);
-      color: #fff;
-      font-weight: 800;
+      background: var(--gold);
+      color: #09090b;
+      font-weight: 900;
       font-size: 12px;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
-      letter-spacing: 0.8px;
       margin-bottom: 6px;
     }
 
-    .banner-card h1 {
+    .hero h1 {
       margin: 0;
-      font-size: 21px;
+      font-size: 22px;
       line-height: 1.2;
     }
 
-    .banner-card p {
-      margin: 5px 0 0;
+    .hero p {
+      margin: 4px 0 0;
       color: var(--muted);
       font-size: 13px;
     }
 
-    .tabs {
+    /* Bento stats */
+    .bento {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-top: 12px;
     }
 
-    .tab-btn {
+    .tile {
       background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--line);
-      padding: 11px 8px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
     }
 
-    .tab-btn.active {
-      background: var(--surface-2);
+    .tile .num {
+      font-size: 18px;
+      font-weight: 800;
       color: var(--gold);
-      border-color: rgba(245, 183, 0, 0.45);
     }
 
+    .tile .lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Booking card */
     .panel {
-      display: none;
-      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      margin-top: 12px;
     }
 
-    .panel.active { display: block; }
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 12px;
     }
 
-    .box h2, .box h3 {
-      margin: 0 0 12px;
-      font-size: 16px;
-      color: var(--gold);
+    .preset-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      cursor: pointer;
     }
 
-    .input, .textarea, .select {
+    .input {
       width: 100%;
-      background: var(--bg);
+      background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
       font-size: 14px;
       margin-bottom: 10px;
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .estimator {
-      background: rgba(245, 183, 0, 0.08);
-      border: 1px dashed rgba(245, 183, 0, 0.4);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      font-size: 13px;
-    }
+    .input::placeholder { color: var(--muted); }
 
     .btn {
       width: 100%;
-      padding: 13px;
       border: none;
       border-radius: 14px;
+      padding: 13px;
       font-weight: 800;
       font-size: 14px;
       cursor: pointer;
@@ -227,254 +244,222 @@
     }
 
     .btn-wa { background: var(--wa); color: #052e16; }
-    .btn-gold { background: var(--gold); color: #090d16; }
-    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+    .btn-gold { background: var(--gold); color: #09090b; }
 
-    .zones {
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Swipe gallery */
+    .strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 4px;
+    }
+
+    .strip img {
+      flex: 0 0 76%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      scroll-snap-align: start;
+    }
+
+    .driver-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .driver-card img {
+      width: 66px;
+      height: 66px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+
+    .areas {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .zone {
+    .areas span {
       background: var(--surface-2);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       padding: 7px 12px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
     }
 
-    .fleet-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .fleet-grid img {
-      width: 100%;
-      height: 155px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-    }
-
-    .driver-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--surface-2);
-      padding: 12px;
-      border-radius: 14px;
-      margin-bottom: 12px;
-    }
-
-    .driver-card img {
-      width: 68px;
-      height: 68px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-    }
-
+    /* Floating dock */
     .dock {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(9, 13, 22, 0.92);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--line);
-      padding: 10px 14px;
-      z-index: 999;
-    }
-
-    .dock-inner {
-      max-width: 560px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.3fr;
-      gap: 8px;
-    }
-
-    .toast {
-      position: fixed;
-      top: 16px;
       left: 50%;
+      bottom: 14px;
       transform: translateX(-50%);
-      background: var(--gold);
-      color: #090d16;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      display: none;
-      z-index: 1000;
+      width: min(530px, calc(100% - 24px));
+      background: rgba(20, 20, 24, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr auto;
+      gap: 8px;
+      z-index: 999;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     }
+
+    .dock .btn { padding: 11px; border-radius: 14px; }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast">Copied!</div>
-
   <div class="wrap">
-    <header class="topbar">
-      <div class="live-dot">24/7 Dispatch Online</div>
-      <div class="lang-pills">
-        <button type="button" class="pill active" onclick="setLang('en', this)">EN</button>
-        <button type="button" class="pill" onclick="setLang('si', this)">SI</button>
-        <button type="button" class="pill" onclick="setLang('ta', this)">TA</button>
+    <div class="topbar">
+      <div class="brand-pill"><span class="live-dot"></span> 24/7 DISPATCH</div>
+      <div class="lang-group">
+        <button type="button" class="lang-btn active" onclick="switchLang('en', this)">EN</button>
+        <button type="button" class="lang-btn" onclick="switchLang('si', this)">SI</button>
+        <button type="button" class="lang-btn" onclick="switchLang('ta', this)">TA</button>
       </div>
-    </header>
+    </div>
 
-    <section class="banner-card">
-      <img src="logo.jpg" alt="RRR Dispatch Logo">
-      <div>
-        <div class="plate">AAQ 4044 • PIAGGIO APE</div>
-        <h1 id="brand-title">RRR Tuk Dispatch</h1>
-        <p id="brand-sub">Colombo • Pettah • Gampaha • Malwana • Minuwangoda</p>
-      </div>
-    </section>
-
-    <nav class="tabs" aria-label="Sections">
-      <button type="button" class="tab-btn active" onclick="openTab('book', this)">🚖 Book</button>
-      <button type="button" class="tab-btn" onclick="openTab('fleet', this)">📸 Fleet</button>
-      <button type="button" class="tab-btn" onclick="openTab('reviews', this)">⭐ Reviews</button>
-    </nav>
-
-    <!-- BOOK TAB -->
-    <section id="panel-book" class="panel active">
-      <div class="box">
-        <h2 id="dispatch-title">Instant Dispatch Request</h2>
-        <form onsubmit="sendDispatch(event)">
-          <input id="p-loc" class="input" type="text" placeholder="Pickup (e.g. Malwana, Pettah)" required>
-          <input id="d-loc" class="input" type="text" placeholder="Drop (e.g. Katunayake Airport, Colombo Fort)" required>
-          <div class="row-2">
-            <select id="trip-type" class="select">
-              <option value="City Ride">City Ride</option>
-              <option value="Airport Transfer">Airport Transfer</option>
-              <option value="Baggage Delivery">Baggage Delivery</option>
-            </select>
-            <input id="km-input" class="input" type="number" min="1" max="150" placeholder="Est. KM (optional)" oninput="calcEstimate()">
-          </div>
-          <div class="estimator" id="est-box">
-            Rough distance guide: Enter KM for an approximate note (final fare by agreement).
-          </div>
-          <button type="submit" class="btn btn-wa">💬 Send Request on WhatsApp</button>
-        </form>
-      </div>
-
-      <div class="box">
-        <h3>Direct Lines &amp; Quick Copy</h3>
-        <div class="row-2">
-          <button type="button" class="btn btn-ghost" onclick="copyText('+94729997272')">📋 072 999 7272</button>
-          <button type="button" class="btn btn-ghost" onclick="copyText('+94759997171')">📋 075 999 7171</button>
-        </div>
-        <div class="zones" style="margin-top:12px;">
-          <span class="zone">Colombo</span>
-          <span class="zone">Pettah</span>
-          <span class="zone">Gampaha</span>
-          <span class="zone">Malwana</span>
-          <span class="zone">Minuwangoda</span>
-          <span class="zone">24/7 Airport</span>
-          <span class="zone">Luggage Care</span>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="logo.jpg" alt="RRR Tuk Taxi" class="logo">
+        <div>
+          <div class="plate">AAQ 4044</div>
+          <h1 id="t-title">RRR Piaggio Tuk Taxi</h1>
+          <p id="t-sub">Colombo • Pettah • Gampaha • Malwana</p>
         </div>
       </div>
     </section>
 
-    <!-- FLEET TAB -->
-    <section id="panel-fleet" class="panel">
-      <div class="box">
-        <h3>Verified Driver</h3>
-        <div class="driver-card">
-          <img src="driver.jpg" alt="Mohammad Raafi">
-          <div>
-            <strong>MOHAMMAD RAAFI</strong><br>
-            <span style="color:var(--muted); font-size:12px;">Piaggio Ape • Reg: AAQ 4044</span><br>
-            <span style="font-size:13px;">⭐️⭐️⭐️⭐️⭐️ (4.8)</span>
-          </div>
-        </div>
-        <h3>Vehicle &amp; Dispatch Gallery</h3>
-        <div class="fleet-grid">
-          <img src="tuk.jpg" alt="Red Blue Piaggio Tuk">
-          <img src="banner.jpg" alt="RRR Banner">
-          <img src="Screenshot_20261215_221605.JPG" alt="Dispatch Photo 1">
-          <img src="Screenshot_20261215_221630.jpg" alt="Dispatch Photo 2">
-        </div>
+    <div class="bento">
+      <div class="tile"><div class="num">24/7</div><div class="lbl">Availability</div></div>
+      <div class="tile"><div class="num">4.8 ★</div><div class="lbl">15+ Riders</div></div>
+      <div class="tile"><div class="num">BIA</div><div class="lbl">Airport Drop</div></div>
+    </div>
+
+    <section class="panel">
+      <h2><span id="t-book">Quick Dispatch</span> <span style="font-size:12px;color:var(--gold);">WhatsApp</span></h2>
+      <div class="presets">
+        <button type="button" class="preset-btn" onclick="fillRoute('Malwana', 'Colombo')">Malwana → Colombo</button>
+        <button type="button" class="preset-btn" onclick="fillRoute('Gampaha', 'Katunayake Airport')">Gampaha → Airport</button>
+        <button type="button" class="preset-btn" onclick="fillRoute('Pettah', 'Minuwangoda')">Pettah → Minuwangoda</button>
+      </div>
+      <form onsubmit="sendBooking(event)">
+        <input id="p-loc" class="input" type="text" placeholder="Pickup point" required>
+        <input id="d-loc" class="input" type="text" placeholder="Drop point" required>
+        <input id="p-name" class="input" type="text" placeholder="Your name (optional)">
+        <button id="t-send" type="submit" class="btn btn-wa">💬 Request Tuk Now</button>
+      </form>
+      <div class="row-2">
+        <a href="tel:+94729997272" class="btn btn-ghost">📞 072 999 7272</a>
+        <a href="tel:+94759997171" class="btn btn-ghost">📞 075 999 7171</a>
       </div>
     </section>
 
-    <!-- REVIEWS TAB -->
-    <section id="panel-reviews" class="panel">
-      <div class="box">
-        <h3>Private Passenger Feedback</h3>
-        <input id="r-name" class="input" type="text" placeholder="Your name...">
-        <textarea id="r-msg" class="textarea" rows="3" placeholder="Share your ride experience..."></textarea>
-        <button type="button" class="btn btn-gold" onclick="submitReview()">Submit Private Review</button>
-        <p id="r-status" style="color:var(--gold); font-size:13px; text-align:center; margin:10px 0 0;"></p>
+    <section class="panel">
+      <h2 id="t-fleet">Fleet &amp; Driver</h2>
+      <div class="driver-card">
+        <img src="driver.jpg" alt="Mohammad Raafi">
+        <div>
+          <div style="font-weight:800;">MOHAMMAD RAAFI</div>
+          <div style="font-size:12px;color:var(--muted);">Verified Piaggio Ape Driver • Baggage Safe</div>
+          <div style="font-size:13px;margin-top:2px;">⭐️⭐️⭐️⭐️⭐️</div>
+        </div>
       </div>
+      <div class="strip">
+        <img src="tuk.jpg" alt="Red Blue Piaggio Tuk">
+        <img src="banner.jpg" alt="RRR Banner">
+        <img src="Screenshot_20261215_221605.JPG" alt="Photo 1">
+        <img src="Screenshot_20261215_221630.jpg" alt="Photo 2">
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Service Zones</h2>
+      <div class="areas">
+        <span>Colombo</span><span>Pettah</span><span>Gampaha</span><span>Malwana</span><span>Minuwangoda</span><span>Katunayake</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 id="t-rev">Private Feedback</h2>
+      <input id="rev-name" class="input" type="text" placeholder="Your name">
+      <textarea id="rev-msg" class="input" rows="3" placeholder="Write feedback (private)"></textarea>
+      <button type="button" onclick="saveFeedback()" class="btn btn-gold">Send Private Review</button>
+      <p id="rev-status" style="font-size:13px;color:var(--wa);text-align:center;margin:10px 0 0;"></p>
     </section>
   </div>
 
   <div class="dock">
-    <div class="dock-inner">
-      <a href="tel:+94729997272" class="btn btn-ghost">📞 072</a>
-      <a href="tel:+94759997171" class="btn btn-ghost">📞 075</a>
-      <a href="https://wa.me/94729997272" target="_blank" rel="noopener noreferrer" class="btn btn-wa">💬 Book</a>
-    </div>
+    <a href="tel:+94729997272" class="btn btn-ghost">📞 Call</a>
+    <a href="https://wa.me/94729997272" target="_blank" rel="noopener noreferrer" class="btn btn-wa">💬 WhatsApp</a>
+    <button type="button" onclick="sharePage()" class="btn btn-gold" title="Share">↗</button>
   </div>
 
   <script>
-    const uiCopy = {
-      en: { title: "RRR Tuk Dispatch", sub: "Colombo • Pettah • Gampaha • Malwana • Minuwangoda", dispatch: "Instant Dispatch Request" },
-      si: { title: "RRR ටුක් ඩිස්පැච්", sub: "කොළඹ • පිටකොටුව • ගම්පහ • මල්වාන • මිනුවන්ගොඩ", dispatch: "ක්ෂණික ගමන් ඉල්ලීම" },
-      ta: { title: "RRR டுக் டிஸ்பாட்ச்", sub: "கொழும்பு • பெட்டா • கம்பஹா • மல்வானா • மினுவாங்கொடை", dispatch: "உடனடி பயணக் கோரிக்கை" }
+    const texts = {
+      en: { title: "RRR Piaggio Tuk Taxi", sub: "Colombo • Pettah • Gampaha • Malwana", book: "Quick Dispatch", send: "💬 Request Tuk Now", fleet: "Fleet & Driver", rev: "Private Feedback" },
+      si: { title: "RRR පියාජියෝ ටුක්", sub: "කොළඹ • පිටකොටුව • ගම්පහ • මල්වාන", book: "ක්ෂණික ඇණවුම", send: "💬 දැන්ම වෙන්කරන්න", fleet: "රථය සහ රියදුරු", rev: "පෞද්ගලික අදහස්" },
+      ta: { title: "RRR பியாஜியோ டுக்", sub: "கொழும்பு • பெட்டா • கம்பஹா • மல்வானா", book: "விரைவு முன்பதிவு", send: "💬 இப்போதே கேளுங்கள்", fleet: "வாகனம் & ஓட்டுநர்", rev: "தனியார் கருத்து" }
     };
 
-    function setLang(lang, el) {
-      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    function switchLang(lang, el) {
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
       el.classList.add("active");
-      document.getElementById("brand-title").textContent = uiCopy[lang].title;
-      document.getElementById("brand-sub").textContent = uiCopy[lang].sub;
-      document.getElementById("dispatch-title").textContent = uiCopy[lang].dispatch;
+      const t = texts[lang];
+      document.getElementById("t-title").textContent = t.title;
+      document.getElementById("t-sub").textContent = t.sub;
+      document.getElementById("t-book").textContent = t.book;
+      document.getElementById("t-send").textContent = t.send;
+      document.getElementById("t-fleet").textContent = t.fleet;
+      document.getElementById("t-rev").textContent = t.rev;
     }
 
-    function openTab(name, el) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      el.classList.add("active");
-      document.getElementById("panel-" + name).classList.add("active");
+    function fillRoute(pickup, drop) {
+      document.getElementById("p-loc").value = pickup;
+      document.getElementById("d-loc").value = drop;
     }
 
-    function calcEstimate() {
-      const km = parseFloat(document.getElementById("km-input").value);
-      const box = document.getElementById("est-box");
-      if (!km || km <= 0) {
-        box.textContent = "Rough distance guide: Enter KM for an approximate note (final fare by agreement).";
-        return;
-      }
-      const low = Math.round(km * 90);
-      const high = Math.round(km * 120);
-      box.textContent = `Approx. guide for ${km} km: LKR ${low.toLocaleString()} – ${high.toLocaleString()} (confirm directly with driver).`;
-    }
-
-    function copyText(val) {
-      navigator.clipboard?.writeText(val);
-      const toast = document.getElementById("toast");
-      toast.textContent = `Copied: ${val}`;
-      toast.style.display = "block";
-      setTimeout(() => { toast.style.display = "none"; }, 1800);
-    }
-
-    function sendDispatch(e) {
+    function sendBooking(e) {
       e.preventDefault();
-      const pickup = document.getElementById("p-loc").value.trim();
-      const drop = document.getElementById("d-loc").value.trim();
-      const type = document.getElementById("trip-type").value;
-      const km = document.getElementById("km-input").value.trim();
-      const msg = encodeURIComponent(
-        `RRR Dispatch Request (AAQ 4044)\nType: ${type}\nPickup: ${pickup}\nDrop: ${drop}${km ? `\nEst. KM: ${km}` : ""}`
-      );
+      const p = document.getElementById("p-loc").value.trim();
+      const d = document.getElementById("d-loc").value.trim();
+      const n = document.getElementById("p-name").value.trim();
+      const msg = encodeURIComponent(`RRR Tuk Taxi (AAQ 4044) Request\nName: ${n || "Guest"}\nPickup: ${p}\nDrop: ${d}`);
       window.open(`https://wa.me/94729997272?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
+
+    async function sharePage() {
+      const url = window.location.href;
+      if (navigator.share) {
+        await navigator.share({ title: "RRR Tuk Taxi", url });
+      } else {
+        navigator.clipboard?.writeText(url);
+        alert("Link copied!");
+      }
     }
   </script>
 
@@ -494,23 +479,23 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    window.submitReview = async function () {
-      const nameEl = document.getElementById("r-name");
-      const msgEl = document.getElementById("r-msg");
-      const statusEl = document.getElementById("r-status");
+    window.saveFeedback = async function () {
+      const nameEl = document.getElementById("rev-name");
+      const msgEl = document.getElementById("rev-msg");
+      const statusEl = document.getElementById("rev-status");
       const name = nameEl.value.trim();
       const message = msgEl.value.trim();
       if (!name || !message) {
-        statusEl.textContent = "Please enter your name and review.";
+        statusEl.textContent = "Please fill both fields.";
         return;
       }
       try {
         await addDoc(collection(db, "reviews"), { name, message, time: new Date() });
         nameEl.value = "";
         msgEl.value = "";
-        statusEl.textContent = "Review submitted privately 🙏";
+        statusEl.textContent = "Submitted privately 🙏";
       } catch (err) {
-        statusEl.textContent = "Could not submit. Check Firebase appId.";
+        statusEl.textContent = "Check Firebase appId config.";
       }
     };
   </script>
