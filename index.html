@@ -47,7 +47,7 @@
         linear-gradient(160deg, var(--bg-1), var(--bg-2));
       color: var(--ink);
       text-align: center;
-      padding: 20px 14px 96px;
+      padding: 20px 14px 104px;
       margin: 0;
       perspective: 1400px;
     }
@@ -56,6 +56,37 @@
       max-width: 540px;
       margin: auto;
       transform-style: preserve-3d;
+    }
+
+    /* 3D Language Switcher */
+    .lang-3d {
+      display: inline-flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #e5e7eb;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(180deg, #f3d26b, var(--gold));
+      color: #0b1020;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.45);
+      transform: translateY(-1px);
     }
 
     /* 3D Tilt Card */
@@ -82,14 +113,23 @@
       background: linear-gradient(90deg, var(--red), var(--gold), var(--blue));
     }
 
-    .logo-3d {
-      width: 100%;
-      max-width: 280px;
-      border-radius: 22px;
-      border: 3px solid var(--gold);
-      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.28);
-      transform: translateZ(36px);
+    /* Best 3D Logo Frame */
+    .logo-ring {
+      display: inline-block;
+      padding: 6px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--red), var(--gold), var(--blue));
+      box-shadow: 0 22px 36px rgba(0, 0, 0, 0.32);
+      transform: translateZ(38px);
       animation: float3d 4.2s ease-in-out infinite;
+    }
+
+    .logo-3d {
+      display: block;
+      width: 100%;
+      max-width: 240px;
+      border-radius: 22px;
+      background: #fff;
     }
 
     @keyframes float3d {
@@ -99,7 +139,7 @@
 
     .plate-3d {
       display: inline-block;
-      margin-top: 12px;
+      margin-top: 14px;
       padding: 6px 14px;
       border-radius: 999px;
       background: linear-gradient(135deg, #111827, #1f2937);
@@ -144,6 +184,59 @@
 
     .btn.whatsapp:active {
       box-shadow: 0 1px 0 #168a42, 0 6px 12px rgba(37, 211, 102, 0.22);
+    }
+
+    /* Visiting / Ride Booking Chart */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      text-align: left;
+      margin-top: 10px;
+    }
+
+    .booking-grid .full { grid-column: 1 / -1; }
+
+    .booking-grid label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    .booking-grid input,
+    .booking-grid select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .chart-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .chart-table th,
+    .chart-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .chart-table th {
+      background: #0f172a;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .chart-table tr:nth-child(even) td {
+      background: #f8fafc;
     }
 
     .areas-3d {
@@ -209,6 +302,7 @@
       color: #6b7280;
     }
 
+    /* Floating Call & Floating WhatsApp */
     .float-call, .float-wa {
       position: fixed;
       bottom: 18px;
@@ -217,11 +311,16 @@
       text-decoration: none;
       font-weight: 800;
       box-shadow: 0 8px 0 rgba(0, 0, 0, 0.28), 0 16px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease;
+    }
+
+    .float-call:active, .float-wa:active {
+      transform: translateY(5px);
     }
 
     .float-call {
       left: 16px;
-      background: #00c853;
+      background: linear-gradient(180deg, #00e660, #00c853);
       padding: 12px 18px;
       border-radius: 50px;
       font-size: 15px;
@@ -229,9 +328,9 @@
 
     .float-wa {
       right: 16px;
-      background: #25d366;
-      width: 60px;
-      height: 60px;
+      background: linear-gradient(180deg, #34e577, #25d366);
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -242,19 +341,80 @@
 </head>
 <body>
   <div class="scene">
-    <div class="card-3d" data-tilt>
-      <img src="logo.jpg" alt="RRR Express Tuk Taxi Piaggio Service Colombo Gampaha" class="logo-3d">
-      <div class="plate-3d">PIAGGIO APE • AAQ 4044</div>
-      <h1>Online 🚖</h1>
-      <h1>Piaggio Tuk Taxi</h1>
-      <p>Colombo &amp; Gampaha - 24/7 Available</p>
+    <!-- 3 Language Switcher -->
+    <div class="lang-3d" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-btn active" onclick="setLang('en', this)">English</button>
+      <button type="button" class="lang-btn" onclick="setLang('si', this)">සිංහල</button>
+      <button type="button" class="lang-btn" onclick="setLang('ta', this)">தமிழ்</button>
+    </div>
 
-      <h3>Call Now</h3>
+    <div class="card-3d" data-tilt>
+      <!-- Best 3D Logo -->
+      <div class="logo-ring">
+        <img src="logo.jpg" alt="RRR Express Tuk Taxi Piaggio Service Colombo Gampaha" class="logo-3d">
+      </div>
+      <div class="plate-3d">PIAGGIO APE • AAQ 4044</div>
+
+      <h1 id="t-h1">Online 🚖 Piaggio Tuk Taxi</h1>
+      <p id="t-sub">Colombo &amp; Gampaha - 24/7 Available</p>
+
+      <h3 id="t-call-title">Call Now</h3>
       <a href="tel:+94729997272" class="btn">📞 CALL US - 072 999 7272</a>
       <a href="tel:+94759997171" class="btn">📞 CALL US - 075 999 7171</a>
       <a href="https://wa.me/94729997272" class="btn whatsapp">💬 WHATSAPP US</a>
 
-      <h3>Our Taxi Service Area</h3>
+      <!-- Visiting / Ride Booking Chart -->
+      <div class="card-3d" data-tilt style="margin-top:20px; text-align:left;">
+        <h2 id="t-book-title" style="text-align:center; margin-top:0;">Visiting &amp; Ride Booking Chart 🗺️</h2>
+        <form onsubmit="submitRideChart(event)">
+          <div class="booking-grid">
+            <div>
+              <label id="lbl-pickup" for="b-pickup">Pickup</label>
+              <input id="b-pickup" type="text" placeholder="Malwana / Pettah" required>
+            </div>
+            <div>
+              <label id="lbl-drop" for="b-drop">Drop</label>
+              <input id="b-drop" type="text" placeholder="Colombo / BIA" required>
+            </div>
+            <div>
+              <label id="lbl-date" for="b-date">Date</label>
+              <input id="b-date" type="date" required>
+            </div>
+            <div>
+              <label id="lbl-type" for="b-type">Ride Type</label>
+              <select id="b-type">
+                <option value="City Tuk">City Tuk</option>
+                <option value="Airport Transfer">Airport Transfer</option>
+                <option value="Baggage Delivery">Baggage Delivery</option>
+                <option value="Visiting Tour">Visiting Tour</option>
+              </select>
+            </div>
+            <div class="full">
+              <label id="lbl-name" for="b-name">Passenger Name</label>
+              <input id="b-name" type="text" placeholder="Your name (optional)">
+            </div>
+          </div>
+          <button id="t-book-btn" type="submit" class="btn whatsapp" style="margin-top:14px;">💬 Confirm Ride on WhatsApp</button>
+        </form>
+
+        <table class="chart-table" aria-label="Visiting Route Chart">
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>Service</th>
+              <th>Fare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Malwana ↔ Colombo</td><td>City &amp; Visiting</td><td>Negotiable</td></tr>
+            <tr><td>Gampaha ↔ Pettah</td><td>Daily / Express</td><td>Negotiable</td></tr>
+            <tr><td>Colombo/Gampaha ↔ BIA</td><td>Airport Drop</td><td>Pre-Confirmed</td></tr>
+            <tr><td>Minuwangoda ↔ Local</td><td>Baggage &amp; Ride</td><td>Negotiable</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="t-area-title">Our Taxi Service Area</h3>
       <ul class="areas-3d">
         <li>Colombo</li>
         <li>Pettah</li>
@@ -264,9 +424,9 @@
       </ul>
 
       <div class="tuk-service-intro">
-        <p>Looking for a safe, friendly and reliable three-wheeler service in Sri Lanka? Book your trip now. You can travel anywhere from Colombo, Gampaha and surrounding areas.</p>
-        <p>You can use any transport service with confidence at any time, and I also offer luggage loading and delivery services.</p>
-        <p>We provide fast <strong>Colombo &amp; Gampaha tuk service</strong> 24/7. If you need a reliable <strong>Piaggio taxi</strong>,</p>
+        <p id="t-intro-1">Looking for a safe, friendly and reliable three-wheeler service in Sri Lanka? Book your trip now. You can travel anywhere from Colombo, Gampaha and surrounding areas.</p>
+        <p id="t-intro-2">You can use any transport service with confidence at any time, and I also offer luggage loading and delivery services.</p>
+        <p id="t-intro-3">We provide fast <strong>Colombo &amp; Gampaha tuk service</strong> 24/7. If you need a reliable <strong>Piaggio taxi</strong>,</p>
       </div>
 
       <p>Book your ride now!👇</p>
@@ -354,10 +514,75 @@
     </div>
   </div>
 
+  <!-- Floating Call & Floating WhatsApp -->
   <a href="tel:+94729997272" class="float-call">📞 Call Us</a>
-  <a href="https://wa.me/94729997272" class="float-wa">💬</a>
+  <a href="https://wa.me/94729997272" class="float-wa" aria-label="WhatsApp">💬</a>
 
   <script>
+    const langData = {
+      en: {
+        h1: "Online 🚖 Piaggio Tuk Taxi",
+        sub: "Colombo & Gampaha - 24/7 Available",
+        callTitle: "Call Now",
+        bookTitle: "Visiting & Ride Booking Chart 🗺️",
+        bookBtn: "💬 Confirm Ride on WhatsApp",
+        areaTitle: "Our Taxi Service Area",
+        intro1: "Looking for a safe, friendly and reliable three-wheeler service in Sri Lanka? Book your trip now. You can travel anywhere from Colombo, Gampaha and surrounding areas.",
+        intro2: "You can use any transport service with confidence at any time, and I also offer luggage loading and delivery services.",
+        intro3: "We provide fast <strong>Colombo &amp; Gampaha tuk service</strong> 24/7. If you need a reliable <strong>Piaggio taxi</strong>,"
+      },
+      si: {
+        h1: "ඔන්ලයින් 🚖 පියාජියෝ ටුක් ටැක්සි",
+        sub: "කොළඹ සහ ගම්පහ - 24/7 සේවාව",
+        callTitle: "දැන්ම අමතන්න",
+        bookTitle: "ගමන් වෙන්කිරීමේ වගුව 🗺️",
+        bookBtn: "💬 WhatsApp මගින් තහවුරු කරන්න",
+        areaTitle: "අපගේ සේවා ප්‍රදේශ",
+        intro1: "ශ්‍රී ලංකාව තුළ ආරක්ෂිත සහ විශ්වාසදායක ත්‍රිරෝද රථ සේවාවක් සොයනවාද? දැන්ම වෙන්කරවා ගන්න.",
+        intro2: "ඕනෑම වේලාවක ගමන් මළු පැටවීම සහ බෙදා හැරීමේ සේවාවද ලබා ගත හැක.",
+        intro3: "කොළඹ සහ ගම්පහ 24/7 <strong>පියාජියෝ ටුක්</strong> සේවාව."
+      },
+      ta: {
+        h1: "ஆன்லைன் 🚖 பியாஜியோ டுக் டாக்ஸி",
+        sub: "கொழும்பு & கம்பஹா - 24/7 சேவை",
+        callTitle: "இப்போதே அழைக்கவும்",
+        bookTitle: "பயண & முன்பதிவு அட்டவணை 🗺️",
+        bookBtn: "💬 WhatsApp-ல் உறுதிப்படுத்தவும்",
+        areaTitle: "எங்கள் சேவைப் பகுதிகள்",
+        intro1: "இலங்கையில் பாதுகாப்பான, நம்பகமான முச்சக்கரவண்டி சேவை தேடுகிறீர்களா? கொழும்பு, கம்பஹா பகுதிகளில் எங்கும் பயணிக்கலாம்.",
+        intro2: "எந்நேரமும் சாமான்கள் ஏற்றுதல் மற்றும் டெலிவரி சேவையும் உள்ளது.",
+        intro3: "கொழும்பு &amp; கம்பஹா 24/7 <strong>பியாஜியோ டாக்ஸி</strong> சேவை."
+      }
+    };
+
+    function setLang(lang, el) {
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      const d = langData[lang];
+      document.getElementById("t-h1").textContent = d.h1;
+      document.getElementById("t-sub").textContent = d.sub;
+      document.getElementById("t-call-title").textContent = d.callTitle;
+      document.getElementById("t-book-title").textContent = d.bookTitle;
+      document.getElementById("t-book-btn").textContent = d.bookBtn;
+      document.getElementById("t-area-title").textContent = d.areaTitle;
+      document.getElementById("t-intro-1").textContent = d.intro1;
+      document.getElementById("t-intro-2").textContent = d.intro2;
+      document.getElementById("t-intro-3").innerHTML = d.intro3;
+    }
+
+    function submitRideChart(e) {
+      e.preventDefault();
+      const pickup = document.getElementById("b-pickup").value.trim();
+      const drop = document.getElementById("b-drop").value.trim();
+      const date = document.getElementById("b-date").value;
+      const type = document.getElementById("b-type").value;
+      const name = document.getElementById("b-name").value.trim() || "Guest";
+      const msg = encodeURIComponent(
+        `RRR Tuk Taxi (AAQ 4044) Booking\nName: ${name}\nType: ${type}\nDate: ${date}\nPickup: ${pickup}\nDrop: ${drop}`
+      );
+      window.open(`https://wa.me/94729997272?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
+
     document.querySelectorAll("[data-tilt]").forEach(card => {
       card.addEventListener("pointermove", e => {
         const rect = card.getBoundingClientRect();
