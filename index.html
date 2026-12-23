@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Piaggio Tuk Taxi Colombo &amp; Gampaha | RRR Tuk Taxi 24/7 (3D)</title>
 
-  <link rel="icon" type="image/jpeg" href="app-icon-512png.jpg">
-  <link rel="icon" type="image/png" sizes="48x48" href="favicon png.jpg">
-  <link rel="shortcut icon" href="app-icon-512png.jpg">
-  <link rel="apple-touch-icon" href="app-icon-512png.jpg">
+  <link rel="icon" type="image/jpeg" sizes="48x48" href="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/app-icon-512png.jpg">
+  <link rel="icon" type="image/jpeg" sizes="512x512" href="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/app-icon-512png.jpg">
+  <link rel="shortcut icon" href="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/app-icon-512png.jpg">
+  <link rel="apple-touch-icon" href="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/app-icon-512png.jpg">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#e11d48">
+  <meta name="theme-color" content="#ff2e63">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="RRR Tuk Taxi">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,259 +25,212 @@
 
   <style>
     :root {
-      --bg-1: #0b1020;
-      --bg-2: #171f38;
-      --card: rgba(255, 255, 255, 0.96);
-      --ink: #111827;
-      --muted: #4b5563;
-      --gold: #d4af37;
-      --red: #e11d48;
-      --blue: #2563eb;
-      --teal: #009688;
-      --wa: #25d366;
+      --bg-dark: #070b18;
+      --surface: rgba(255, 255, 255, 0.94);
+      --glass-dark: rgba(15, 23, 42, 0.78);
+      --ink: #0f172a;
+      --muted: #475569;
+      --gold: #fbbf24;
+      --crimson: #ff2e63;
+      --electric: #00d4ff;
+      --violet: #8b5cf6;
+      --teal: #06b6d4;
+      --wa: #22c55e;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
-      font-family: system-ui, -apple-system, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(225, 29, 72, 0.25), transparent 40%),
-        radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.28), transparent 42%),
-        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
       color: var(--ink);
-      text-align: center;
-      padding: 20px 14px 104px;
       margin: 0;
-      perspective: 1400px;
+      padding: 22px 14px 108px;
+      text-align: center;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(at 10% 10%, rgba(255, 46, 99, 0.34) 0px, transparent 45%),
+        radial-gradient(at 90% 12%, rgba(0, 212, 255, 0.30) 0px, transparent 45%),
+        radial-gradient(at 50% 88%, rgba(139, 92, 246, 0.28) 0px, transparent 50%),
+        linear-gradient(155deg, #060913, #101935 55%, #18102c);
+      background-attachment: fixed;
+      perspective: 1500px;
+      overflow-x: hidden;
     }
 
     .scene {
       max-width: 540px;
-      margin: auto;
+      margin: 0 auto;
       transform-style: preserve-3d;
     }
 
-    /* 3D Language Switcher */
+    /* 3D Language Pill */
     .lang-3d {
       display: inline-flex;
       gap: 6px;
       padding: 6px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
-      margin-bottom: 14px;
+      background: var(--glass-dark);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      margin-bottom: 16px;
     }
 
     .lang-btn {
       border: none;
       background: transparent;
-      color: #e5e7eb;
-      padding: 7px 14px;
+      color: #e2e8f0;
+      padding: 8px 15px;
       border-radius: 999px;
       font-weight: 800;
       font-size: 12px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
     }
 
     .lang-btn.active {
-      background: linear-gradient(180deg, #f3d26b, var(--gold));
-      color: #0b1020;
-      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.45);
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, #fde047, #f59e0b, #ff2e63);
+      color: #090d16;
+      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.45);
+      transform: translateY(-1px) scale(1.03);
     }
 
-    /* 3D Tilt Card */
-    .card-3d {
-      background: var(--card);
-      padding: 22px 18px;
-      border-radius: 24px;
+    /* 3D Spotlight Glass Card */
+    .card-3d, .inner-panel {
+      --mx: 50%;
+      --my: 50%;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      padding: 24px 18px;
+      border-radius: 28px;
       margin-bottom: 22px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       box-shadow:
-        0 24px 50px rgba(0, 0, 0, 0.35),
-        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+        0 26px 55px rgba(0, 0, 0, 0.42),
+        0 0 0 1px rgba(251, 191, 36, 0.25) inset;
       transform-style: preserve-3d;
-      transition: transform 0.22s ease-out, box-shadow 0.22s ease-out;
+      transition: transform 0.2s ease-out, box-shadow 0.25s ease-out;
       position: relative;
       overflow: hidden;
     }
 
-    .card-3d::before {
+    .card-3d::before, .inner-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), transparent 48%);
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .card-3d::after {
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--red), var(--gold), var(--blue));
+      height: 6px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--electric), var(--violet));
     }
 
-    /* Best 3D Logo Frame */
+    /* 3D Animated Logo Frame */
     .logo-ring {
       display: inline-block;
       padding: 6px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, var(--red), var(--gold), var(--blue));
-      box-shadow: 0 22px 36px rgba(0, 0, 0, 0.32);
-      transform: translateZ(38px);
+      border-radius: 32px;
+      background: linear-gradient(135deg, var(--crimson), var(--gold), var(--electric), var(--violet));
+      box-shadow: 0 24px 42px rgba(0, 0, 0, 0.38), 0 0 28px rgba(255, 46, 99, 0.3);
+      transform: translateZ(42px);
       animation: float3d 4.2s ease-in-out infinite;
     }
 
     .logo-3d {
       display: block;
       width: 100%;
-      max-width: 240px;
-      border-radius: 22px;
+      max-width: 235px;
+      border-radius: 26px;
       background: #fff;
     }
 
     @keyframes float3d {
-      0%, 100% { transform: translateZ(34px) translateY(0px); }
-      50% { transform: translateZ(48px) translateY(-7px); }
+      0%, 100% { transform: translateZ(36px) translateY(0px) rotate(-1deg); }
+      50% { transform: translateZ(54px) translateY(-8px) rotate(1deg); }
     }
 
     .plate-3d {
       display: inline-block;
-      margin-top: 14px;
-      padding: 6px 14px;
+      margin-top: 15px;
+      padding: 7px 16px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #111827, #1f2937);
+      background: linear-gradient(135deg, #090d16, #1e293b);
       color: var(--gold);
-      font-weight: 800;
-      letter-spacing: 1px;
-      font-size: 13px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
-      transform: translateZ(26px);
-    }
-
-    h1 { color: #111827; font-size: 24px; margin: 12px 0 4px; transform: translateZ(20px); }
-    h2, h3, h4 { color: #111827; margin: 16px 0 8px; transform: translateZ(14px); }
-    p { color: var(--muted); font-size: 15px; line-height: 1.6; }
-
-    /* Dark Dispatch & Fleet Cards */
-    .dispatch-banner {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-align: left;
-      background: linear-gradient(135deg, #161d31, #0f172a);
-      color: #f4f4f5;
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      border-radius: 20px;
-      padding: 14px;
-      margin: 14px 0;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
-    }
-
-    .dispatch-banner img {
-      width: 78px;
-      height: 78px;
-      border-radius: 16px;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      flex-shrink: 0;
-    }
-
-    .dispatch-pill {
-      display: inline-block;
-      background: var(--red);
-      color: #fff;
-      font-size: 11px;
+      border: 1px solid rgba(251, 191, 36, 0.5);
       font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 8px;
-      letter-spacing: 0.5px;
+      letter-spacing: 1.2px;
+      font-size: 13px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+      transform: translateZ(28px);
     }
 
-    .dispatch-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin-top: 6px;
-      color: #fff;
+    h1 {
+      font-size: 26px;
+      margin: 14px 0 6px;
+      background: linear-gradient(90deg, #0f172a, #be123c, #4338ca);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transform: translateZ(22px);
     }
 
-    .dispatch-sub {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 3px;
-      line-height: 1.4;
-    }
+    h2, h3, h4 { color: #0f172a; margin: 18px 0 8px; transform: translateZ(14px); }
+    p { color: var(--muted); font-size: 15px; line-height: 1.65; }
 
-    .fleet-box {
-      text-align: left;
-      background: #141418;
-      color: #f4f4f5;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 22px;
-      padding: 16px;
-      margin: 18px 0 12px;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
-    }
-
-    .fleet-heading {
-      font-size: 18px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 12px;
-    }
-
-    .driver-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: #1d1d24;
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .driver-card img {
-      width: 78px;
-      height: 78px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 2px solid #f5b942;
-      flex-shrink: 0;
-    }
-
-    /* 3D Tactile Buttons */
+    /* Tactile 3D Buttons */
     .btn {
       display: block;
-      background: linear-gradient(180deg, #0fb0a0, var(--teal));
       color: #fff;
       text-decoration: none;
-      padding: 13px 16px;
-      margin: 10px 0;
-      border-radius: 16px;
+      padding: 14px 18px;
+      margin: 11px 0;
+      border-radius: 18px;
       font-weight: 800;
+      font-size: 15px;
       border: none;
       cursor: pointer;
-      box-shadow: 0 6px 0 #07635a, 0 14px 24px rgba(0, 150, 136, 0.28);
-      transform: translateZ(18px);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      background: linear-gradient(180deg, #06b6d4, #0284c7);
+      box-shadow: 0 7px 0 #0369a1, 0 16px 28px rgba(2, 132, 199, 0.35);
+      transform: translateZ(20px);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
     }
 
+    .btn:hover { filter: brightness(1.06); }
     .btn:active {
-      transform: translateZ(12px) translateY(5px);
-      box-shadow: 0 1px 0 #07635a, 0 6px 12px rgba(0, 150, 136, 0.22);
+      transform: translateZ(12px) translateY(6px);
+      box-shadow: 0 1px 0 #0369a1, 0 6px 14px rgba(2, 132, 199, 0.25);
     }
+
+    .btn.crimson {
+      background: linear-gradient(180deg, #ff477e, var(--crimson));
+      box-shadow: 0 7px 0 #9f1239, 0 16px 28px rgba(255, 46, 99, 0.35);
+    }
+    .btn.crimson:active { box-shadow: 0 1px 0 #9f1239, 0 6px 14px rgba(255, 46, 99, 0.25); }
 
     .btn.whatsapp {
-      background: linear-gradient(180deg, #34e577, var(--wa));
-      box-shadow: 0 6px 0 #168a42, 0 14px 24px rgba(37, 211, 102, 0.3);
+      background: linear-gradient(180deg, #4ade80, var(--wa));
+      box-shadow: 0 7px 0 #15803d, 0 16px 28px rgba(34, 197, 94, 0.35);
+    }
+    .btn.whatsapp:active { box-shadow: 0 1px 0 #15803d, 0 6px 14px rgba(34, 197, 94, 0.25); }
+
+    /* Booking Chart */
+    .inner-panel {
+      margin-top: 22px;
+      text-align: left;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.96));
     }
 
-    .btn.whatsapp:active {
-      box-shadow: 0 1px 0 #168a42, 0 6px 12px rgba(37, 211, 102, 0.22);
-    }
-
-    /* Visiting / Ride Booking Chart */
     .booking-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      text-align: left;
-      margin-top: 10px;
+      gap: 11px;
+      margin-top: 12px;
     }
 
     .booking-grid .full { grid-column: 1 / -1; }
@@ -286,134 +239,204 @@
       display: block;
       font-size: 12px;
       font-weight: 800;
-      color: #374151;
+      color: #334155;
       margin-bottom: 4px;
     }
 
     .booking-grid input,
     .booking-grid select {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
       font-size: 14px;
       background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .booking-grid input:focus,
+    .booking-grid select:focus {
+      outline: none;
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
     }
 
     .chart-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 14px;
+      margin-top: 16px;
       font-size: 13px;
-      text-align: left;
+      border-radius: 14px;
+      overflow: hidden;
     }
 
-    .chart-table th,
-    .chart-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid #e5e7eb;
+    .chart-table th, .chart-table td {
+      padding: 10px 11px;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .chart-table th {
-      background: #0f172a;
+      background: linear-gradient(90deg, #0f172a, #1e1b4b);
       color: var(--gold);
       font-weight: 800;
     }
 
-    .chart-table tr:nth-child(even) td {
-      background: #f8fafc;
-    }
+    .chart-table tr:nth-child(even) td { background: #f8fafc; }
 
+    /* Areas Chips */
     .areas-3d {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       padding: 0;
       list-style: none;
     }
 
     .areas-3d li {
-      background: linear-gradient(145deg, #ffffff, #eef2ff);
-      border: 1px solid #cbd5e1;
-      padding: 7px 14px;
+      background: linear-gradient(135deg, #fff1f2, #eef2ff, #ecfeff);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      padding: 8px 15px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 13px;
-      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.1);
-      transform: translateZ(14px);
+      color: #1e293b;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.12);
+      transform: translateZ(16px);
+    }
+
+    /* Dark Dispatch & Driver Cards */
+    .dispatch-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      color: #f8fafc;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 22px;
+      padding: 15px;
+      margin: 14px 0;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    .dispatch-banner img {
+      width: 80px;
+      height: 80px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .dispatch-pill {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--crimson), var(--violet));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+    }
+
+    .dispatch-title { font-size: 20px; font-weight: 900; margin-top: 6px; color: #fff; }
+    .dispatch-sub { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+
+    .fleet-box {
+      text-align: left;
+      background: linear-gradient(145deg, #111827, #1f1635);
+      color: #f8fafc;
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      border-radius: 24px;
+      padding: 16px;
+      margin: 18px 0 12px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
+    }
+
+    .fleet-heading { font-size: 18px; font-weight: 900; color: var(--gold); margin-bottom: 12px; }
+
+    .driver-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .driver-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid var(--electric);
+      flex-shrink: 0;
     }
 
     .photo-3d {
       width: 100%;
       max-width: 420px;
-      border-radius: 18px;
+      border-radius: 20px;
       margin-top: 14px;
-      border: 2px solid var(--gold);
-      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.22);
+      border: 2px solid rgba(251, 191, 36, 0.85);
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.25);
       transform: translateZ(20px);
     }
 
     .service-3d {
-      padding: 15px 12px;
-      margin: 10px 0;
-      border-radius: 16px;
-      background: linear-gradient(180deg, #ffffff, #f8fafc);
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
-      transform: translateZ(12px);
+      padding: 16px 14px;
+      margin: 11px 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+      transform: translateZ(14px);
     }
 
     .service-icon {
       font-size: 40px;
       display: inline-block;
-      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.18));
+      filter: drop-shadow(0 8px 12px rgba(139, 92, 246, 0.25));
     }
 
     .review-box input,
     .review-box textarea {
       width: 100%;
-      padding: 11px;
+      padding: 12px 14px;
       margin: 8px 0;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
       font-size: 14px;
       background: #fff;
     }
 
-    .footer {
-      margin-top: 18px;
-      font-size: 13px;
-      color: #6b7280;
-    }
+    .footer { margin-top: 18px; font-size: 13px; color: #64748b; font-weight: 700; }
 
-    /* Floating Call & Floating WhatsApp */
+    /* Floating Actions */
     .float-call, .float-wa {
       position: fixed;
       bottom: 18px;
       z-index: 999;
       color: #fff;
       text-decoration: none;
-      font-weight: 800;
-      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.28), 0 16px 28px rgba(0, 0, 0, 0.35);
-      transition: transform 0.12s ease;
+      font-weight: 900;
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3), 0 18px 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.14s ease;
     }
-
-    .float-call:active, .float-wa:active {
-      transform: translateY(5px);
-    }
+    .float-call:active, .float-wa:active { transform: translateY(5px); }
 
     .float-call {
       left: 16px;
-      background: linear-gradient(180deg, #00e660, #00c853);
-      padding: 12px 18px;
-      border-radius: 50px;
+      background: linear-gradient(180deg, #ff477e, var(--crimson));
+      padding: 13px 19px;
+      border-radius: 999px;
       font-size: 15px;
     }
 
     .float-wa {
       right: 16px;
-      background: linear-gradient(180deg, #34e577, #25d366);
+      background: linear-gradient(180deg, #4ade80, var(--wa));
       width: 62px;
       height: 62px;
       border-radius: 50%;
@@ -426,7 +449,6 @@
 </head>
 <body>
   <div class="scene">
-    <!-- 3 Language Switcher -->
     <div class="lang-3d" role="group" aria-label="Language switcher">
       <button type="button" class="lang-btn active" onclick="setLang('en', this)">English</button>
       <button type="button" class="lang-btn" onclick="setLang('si', this)">සිංහල</button>
@@ -434,7 +456,6 @@
     </div>
 
     <div class="card-3d" data-tilt>
-      <!-- Best 3D Logo -->
       <div class="logo-ring">
         <img src="logo.jpg" alt="RRR Express Tuk Taxi Piaggio Service Colombo Gampaha" class="logo-3d">
       </div>
@@ -444,12 +465,11 @@
       <p id="t-sub">Colombo &amp; Gampaha - 24/7 Available</p>
 
       <h3 id="t-call-title">Call Now</h3>
-      <a href="tel:+94729997272" class="btn">📞 CALL US - 072 999 7272</a>
+      <a href="tel:+94729997272" class="btn crimson">📞 CALL US - 072 999 7272</a>
       <a href="tel:+94759997171" class="btn">📞 CALL US - 075 999 7171</a>
       <a href="https://wa.me/94729997272" class="btn whatsapp">💬 WHATSAPP US</a>
 
-      <!-- Visiting / Ride Booking Chart -->
-      <div class="card-3d" data-tilt style="margin-top:20px; text-align:left;">
+      <div class="inner-panel">
         <h2 id="t-book-title" style="text-align:center; margin-top:0;">Visiting &amp; Ride Booking Chart 🗺️</h2>
         <form onsubmit="submitRideChart(event)">
           <div class="booking-grid">
@@ -485,9 +505,9 @@
         <table class="chart-table" aria-label="Visiting Route Chart">
           <thead>
             <tr>
-              <th>Route</th>
-              <th>Service</th>
-              <th>Fare</th>
+              <th id="th-route">Route</th>
+              <th id="th-service">Service</th>
+              <th id="th-fare">Fare</th>
             </tr>
           </thead>
           <tbody>
@@ -522,38 +542,33 @@
         <img src="logo.jpg" alt="RRR Tuk Taxi">
         <div>
           <span class="dispatch-pill">AAQ 4044 • PIAGGIO APE</span>
-          <div class="dispatch-title">Piaggio - ape Tuk </div>
-          <div class="dispatch-sub"> Vehicle Registration:</div>
-          <div class="dispatch-sub"> AAQ 4044 </div>
+          <div class="dispatch-title">Piaggio - ape Tuk</div>
+          <div class="dispatch-sub">Vehicle Registration: AAQ 4044</div>
         </div>
       </div>
-  
+
       <img src="tuk.jpg" alt="Red Blue Piaggio Auto RRR Tuk Taxi" class="photo-3d">
       <img src="Screenshot_20261215_221605.JPG" alt="RRR Tuk Taxi New Photo 1" class="photo-3d">
       <img src="Screenshot_20261215_221630.jpg" alt="RRR Tuk Taxi New Photo 2" class="photo-3d">
 
       <h4>Driver Details</h4>
-      
       <div class="fleet-box">
         <div class="fleet-heading">Fleet &amp; Driver</div>
         <div class="driver-card">
           <img src="driver.jpg" alt="Mohammad Raafi">
           <div>
-            <div style="font-weight:800;font-size:17px;">MOHAMMAD RAAFI</div>
-            <div style="font-size:13px;color:#cbd5e1;">Verified Piaggio Ape Driver • 10 years experience </div>
+            <div style="font-weight:900;font-size:17px;">MOHAMMAD RAAFI</div>
+            <div style="font-size:13px;color:#cbd5e1;">Verified Piaggio Ape Driver • 10 years experience</div>
             <div style="font-size:15px;margin-top:4px;">⭐️⭐️⭐️⭐️⭐️</div>
           </div>
         </div>
       </div>
 
-      
       <img src="driver.jpg" alt="Driver mohammad raafi" class="photo-3d" style="max-width:320px;">
-      
 
-      <!-- Our Services Start -->
       <div class="card-3d" data-tilt style="margin-top:22px;">
-        <h2 style="text-align:center; color:#222;">Our Services ✨</h2>
-        <hr style="border:1px solid #d4af37; width:80%;">
+        <h2 style="text-align:center;">Our Services ✨</h2>
+        <hr style="border:1px solid #fbbf24; width:80%;">
 
         <div class="service-3d">
           <div class="service-icon">🕐</div>
@@ -585,36 +600,31 @@
           <p>We take pride in our on-time performance. Colombo, Pettah, Gampaha, Malwana, Minuwangoda - Anywhere!</p>
         </div>
       </div>
-      <!-- Our Services End -->
-      <div class="card-3d" data-tilt style="padding:12px;">
 
-  <img src="welcome jpg.jpg" alt="Sri Lankan RRR Express Welcome" class="photo-3d">
-  <img src="tours jpg.jpeg" alt="Sri Lanka Tuk Tours Sigiriya Kandy Ella Galle" class="photo-3d">
-  <img src="goods jpg.jpg" alt="Piaggio Tuk Hire Goods Transport" class="photo-3d">
-  
-</div>
+      <div class="card-3d" data-tilt style="padding:14px;">
+        <img src="welcome jpg.jpg" alt="Sri Lankan RRR Express Welcome" class="photo-3d">
+        <img src="tours jpg.jpeg" alt="Sri Lanka Tuk Tours Sigiriya Kandy Ella Galle" class="photo-3d">
+        <img src="goods jpg.jpg" alt="Piaggio Tuk Hire Goods Transport" class="photo-3d">
+      </div>
 
       <p>Follow and Book on Facebook<br><a href="https://www.facebook.com/share/14NfzwTxDWY/piaggio">facebook.com/piaggio</a></p>
       <p>Thank you very much for following me.</p>
       <div class="footer">© 2026 PIAGGIO TUK-TUK TAXI RRR | SRI LANKA</div>
     </div>
 
-    <!-- Reviews - PRIVATE: Submit only, no one can see others reviews -->
     <div class="card-3d review-box" data-tilt>
       <h2 style="text-align:center;">Share Your Reviews</h2>
       <input type="text" id="name" placeholder="your name...">
       <textarea id="message" rows="4" placeholder="your review..."></textarea>
-      <button type="button" onclick="submitReview()" class="btn" style="background:linear-gradient(180deg,#5a9bff,#4285f4);box-shadow:0 6px 0 #2358b5;">Submit</button>
-      <p id="review-status" style="text-align:center; color:#16a34a; font-weight:bold;">Thank you for your review! 🙏</p>
+      <button type="button" onclick="submitReview()" class="btn" style="background:linear-gradient(180deg,#8b5cf6,#6d28d9);box-shadow:0 7px 0 #4c1d95;">Submit</button>
+      <p id="review-status" style="text-align:center; color:#16a34a; font-weight:800;"></p>
     </div>
 
-
-    <div class="card-3d" data-tilt style="padding:12px;">
+    <div class="card-3d" data-tilt style="padding:14px;">
       <img src="banner.jpg" alt="Piaggio Three Wheeler Taxi RRR" class="photo-3d" style="margin-top:0;">
     </div>
   </div>
 
-  <!-- Floating Call & Floating WhatsApp -->
   <a href="tel:+94729997272" class="float-call">📞 Call Us</a>
   <a href="https://wa.me/94729997272" class="float-wa" aria-label="WhatsApp">💬</a>
 
@@ -627,6 +637,8 @@
         bookTitle: "Visiting & Ride Booking Chart 🗺️",
         bookBtn: "💬 Confirm Ride on WhatsApp",
         areaTitle: "Our Taxi Service Area",
+        pickup: "Pickup", drop: "Drop", date: "Date", type: "Ride Type", name: "Passenger Name",
+        route: "Route", service: "Service", fare: "Fare",
         intro1: "Looking for a safe, friendly and reliable three-wheeler service in Sri Lanka? Book your trip now. You can travel anywhere from Colombo, Gampaha and surrounding areas.",
         intro2: "You can use any transport service with confidence at any time, and I also offer luggage loading and delivery services.",
         intro3: "We provide fast <strong>Colombo &amp; Gampaha tuk service</strong> 24/7. If you need a reliable <strong>Piaggio taxi</strong>,"
@@ -638,6 +650,8 @@
         bookTitle: "ගමන් වෙන්කිරීමේ වගුව 🗺️",
         bookBtn: "💬 WhatsApp මගින් තහවුරු කරන්න",
         areaTitle: "අපගේ සේවා ප්‍රදේශ",
+        pickup: "පිටත්වීම", drop: "ගමනාන්තය", date: "දිනය", type: "ගමන් වර්ගය", name: "මගියාගේ නම",
+        route: "මාර්ගය", service: "සේවාව", fare: "ගාස්තුව",
         intro1: "ශ්‍රී ලංකාව තුළ ආරක්ෂිත සහ විශ්වාසදායක ත්‍රිරෝද රථ සේවාවක් සොයනවාද? දැන්ම වෙන්කරවා ගන්න.",
         intro2: "ඕනෑම වේලාවක ගමන් මළු පැටවීම සහ බෙදා හැරීමේ සේවාවද ලබා ගත හැක.",
         intro3: "කොළඹ සහ ගම්පහ 24/7 <strong>පියාජියෝ ටුක්</strong> සේවාව."
@@ -649,6 +663,8 @@
         bookTitle: "பயண & முன்பதிவு அட்டவணை 🗺️",
         bookBtn: "💬 WhatsApp-ல் உறுதிப்படுத்தவும்",
         areaTitle: "எங்கள் சேவைப் பகுதிகள்",
+        pickup: "ஏறும் இடம்", drop: "இறங்கும் இடம்", date: "தேதி", type: "பயண வகை", name: "பயணியின் பெயர்",
+        route: "பாதை", service: "சேவை", fare: "கட்டணம்",
         intro1: "இலங்கையில் பாதுகாப்பான, நம்பகமான முச்சக்கரவண்டி சேவை தேடுகிறீர்களா? கொழும்பு, கம்பஹா பகுதிகளில் எங்கும் பயணிக்கலாம்.",
         intro2: "எந்நேரமும் சாமான்கள் ஏற்றுதல் மற்றும் டெலிவரி சேவையும் உள்ளது.",
         intro3: "கொழும்பு &amp; கம்பஹா 24/7 <strong>பியாஜியோ டாக்ஸி</strong> சேவை."
@@ -665,6 +681,14 @@
       document.getElementById("t-book-title").textContent = d.bookTitle;
       document.getElementById("t-book-btn").textContent = d.bookBtn;
       document.getElementById("t-area-title").textContent = d.areaTitle;
+      document.getElementById("lbl-pickup").textContent = d.pickup;
+      document.getElementById("lbl-drop").textContent = d.drop;
+      document.getElementById("lbl-date").textContent = d.date;
+      document.getElementById("lbl-type").textContent = d.type;
+      document.getElementById("lbl-name").textContent = d.name;
+      document.getElementById("th-route").textContent = d.route;
+      document.getElementById("th-service").textContent = d.service;
+      document.getElementById("th-fare").textContent = d.fare;
       document.getElementById("t-intro-1").textContent = d.intro1;
       document.getElementById("t-intro-2").textContent = d.intro2;
       document.getElementById("t-intro-3").innerHTML = d.intro3;
@@ -686,11 +710,17 @@
     document.querySelectorAll("[data-tilt]").forEach(card => {
       card.addEventListener("pointermove", e => {
         const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
+        const px = ((e.clientX - rect.left) / rect.width) * 100;
+        const py = ((e.clientY - rect.top) / rect.height) * 100;
+        const rx = ((py / 100 - 0.5) * -7).toFixed(2);
+        const ry = ((px / 100 - 0.5) * 7).toFixed(2);
+        card.style.setProperty("--mx", `${px.toFixed(1)}%`);
+        card.style.setProperty("--my", `${py.toFixed(1)}%`);
+        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
       });
       card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--mx", "50%");
+        card.style.setProperty("--my", "50%");
         card.style.transform = "rotateX(0deg) rotateY(0deg)";
       });
     });
@@ -706,7 +736,7 @@
       projectId: "piaggio-tuk-reviews",
       storageBucket: "piaggio-tuk-reviews.appspot.com",
       messagingSenderId: "353021458919",
-      appId: "1:353021458919:web:18e6OeOeb9764f..."
+      appId: "YOUR_FULL_FIREBASE_APP_ID"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -742,7 +772,7 @@
     "name": "RRR Tuk Taxi Service",
     "image": "https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/logo.jpg",
     "telephone": "+94729997272",
-    "priceRange": "Price will be determined by negotiation.",
+    "priceRange": "Negotiable",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "18/A Raxapana",
