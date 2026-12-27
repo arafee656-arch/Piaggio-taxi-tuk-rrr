@@ -30,6 +30,7 @@ body{font-family:system-ui,-apple-system,Arial,sans-serif;background:radial-grad
 .lang-btn.active{background:linear-gradient(180deg,#f3d26b,var(--gold));color:#0b1020}
 .card-3d{background:var(--card);padding:22px 18px;border-radius:24px;margin-bottom:22px;border:1px solid rgba(212,175,55,.45);box-shadow:0 24px 50px rgba(0,0,0,.35);transform-style:preserve-3d;transition:transform .22s ease-out;position:relative;overflow:hidden}
 .card-3d::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--red),var(--gold),var(--blue))}
+.welcome-banner{display:block;width:100%;max-width:420px;margin:0 auto 16px;border-radius:18px;border:2px solid var(--gold);box-shadow:0 16px 28px rgba(0,0,0,.22)}
 .logo-ring{display:inline-block;padding:6px;border-radius:28px;background:linear-gradient(135deg,var(--red),var(--gold),var(--blue));box-shadow:0 22px 36px rgba(0,0,0,.32);animation:float3d 4.2s ease-in-out infinite}
 .logo-3d{display:block;width:100%;max-width:240px;border-radius:22px;background:#fff}
 @keyframes float3d{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -51,8 +52,8 @@ h1{font-size:24px;margin:12px 0 4px}h2,h3,h4{margin:16px 0 8px}p{color:var(--mut
 .booking-grid .full{grid-column:1/-1}
 .booking-grid label{display:block;font-size:12px;font-weight:800;color:#374151;margin-bottom:4px}
 .booking-grid input,.booking-grid select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #cbd5e1;font-size:14px;background:#fff}
-.chart-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;text-align:left}
-.chart-table th,.chart-table td{padding:9px 10px;border-bottom:1px solid #e5e7eb}
+.chart-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px;text-align:left;table-layout:fixed}
+.chart-table th,.chart-table td{padding:8px 6px;border-bottom:1px solid #e5e7eb;word-break:break-word;overflow-wrap:break-word}
 .chart-table th{background:#0f172a;color:var(--gold)}
 .areas-3d{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;list-style:none}
 .areas-3d li{background:#eef2ff;border:1px solid #cbd5e1;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px}
@@ -75,6 +76,7 @@ h1{font-size:24px;margin:12px 0 4px}h2,h3,h4{margin:16px 0 8px}p{color:var(--mut
 <button type="button" class="lang-btn" onclick="setLang('ta',this)">தமிழ்</button>
 </div>
 <div class="card-3d" data-tilt>
+<img src="welcome%20jpg.jpg" alt="Welcome to Sri Lankan RRR Express Tuk Taxi" class="welcome-banner">
 <div class="logo-ring"><img src="favicon.jpg" alt="RRR Express Tuk Taxi" class="logo-3d"></div><br>
 <div class="plate-3d">PIAGGIO APE • AAQ 4044</div>
 <h1 id="t-h1">Online 🚖 Piaggio Tuk Taxi</h1>
