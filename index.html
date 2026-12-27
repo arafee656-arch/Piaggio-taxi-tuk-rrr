@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Piaggio Tuk Taxi Colombo &amp; Gampaha | RRR Tuk Taxi 24/7 (3D)</title>
-<link rel="icon" type="image/jpeg" sizes="48x48" href="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/app-icon-512png.jpg">
-<link rel="icon" type="image/jpeg" sizes="512x512" href="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/app-icon-512png.jpg">
-<link rel="shortcut icon" href="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/app-icon-512png.jpg">
-<link rel="apple-touch-icon" href="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/app-icon-512png.jpg">
+<link rel="icon" type="image/jpeg" sizes="48x48" href="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/favicon.jpg">
+<link rel="icon" type="image/jpeg" sizes="192x192" href="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/favicon.jpg">
+<link rel="icon" type="image/jpeg" sizes="512x512" href="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/favicon.jpg">
+<link rel="apple-touch-icon" href="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/favicon.jpg">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#e11d48">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="RRR Tuk Taxi Service">
 <meta property="og:title" content="Piaggio Tuk Taxi Colombo &amp; Gampaha | RRR Tuk Service">
 <meta property="og:description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. Safe, reliable tuk service. Call +94729997272 for instant booking.">
-<meta property="og:image" content="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/app-icon-512png.jpg">
+<meta property="og:image" content="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/safety.jpg">
 <meta property="og:url" content="https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/">
 <meta name="description" content="24/7 Piaggio Three Wheeler Taxi in Colombo &amp; Gampaha. Safe, fast, reliable tuk service. Call +94729997272 for instant booking.">
 <meta name="keywords" content="Piaggio Three Wheeler, Tuk Taxi Colombo, Tuk Taxi Gampaha, Sri Lanka Taxi">
@@ -61,7 +61,6 @@ h1{font-size:24px;margin:12px 0 4px}h2,h3,h4{margin:16px 0 8px}p{color:var(--mut
 .service-icon{font-size:40px}
 .review-box input,.review-box textarea{width:100%;padding:11px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px;font-size:14px}
 .footer{margin-top:18px;font-size:13px;color:#6b7280}
-/* FLOATING CALL + WHATSAPP - FIXED */
 .float-call,.float-wa{position:fixed!important;bottom:calc(18px + env(safe-area-inset-bottom));z-index:99999!important;pointer-events:auto!important;color:#fff!important;text-decoration:none;font-weight:800;box-shadow:0 8px 0 rgba(0,0,0,.28),0 16px 28px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .float-call:active,.float-wa:active{transform:translateY(5px)}
 .float-call{left:16px;background:linear-gradient(180deg,#00e660,#00c853);padding:14px 20px;border-radius:50px;font-size:16px}
@@ -75,9 +74,8 @@ h1{font-size:24px;margin:12px 0 4px}h2,h3,h4{margin:16px 0 8px}p{color:var(--mut
 <button type="button" class="lang-btn" onclick="setLang('si',this)">සිංහල</button>
 <button type="button" class="lang-btn" onclick="setLang('ta',this)">தமிழ்</button>
 </div>
-
 <div class="card-3d" data-tilt>
-<div class="logo-ring"><img src="logo.jpg" alt="RRR Express Tuk Taxi" class="logo-3d"></div><br>
+<div class="logo-ring"><img src="favicon.jpg" alt="RRR Express Tuk Taxi" class="logo-3d"></div><br>
 <div class="plate-3d">PIAGGIO APE • AAQ 4044</div>
 <h1 id="t-h1">Online 🚖 Piaggio Tuk Taxi</h1>
 <p id="t-sub">Colombo &amp; Gampaha - 24/7 Available</p>
@@ -85,16 +83,15 @@ h1{font-size:24px;margin:12px 0 4px}h2,h3,h4{margin:16px 0 8px}p{color:var(--mut
 <a href="tel:+94729997272" class="btn">📞 CALL US - 072 999 7272</a>
 <a href="tel:+94759997171" class="btn">📞 CALL US - 075 999 7171</a>
 <a href="https://wa.me/94729997272" class="btn whatsapp">💬 WHATSAPP US</a>
-
 <div class="card-3d" style="margin-top:20px;text-align:left">
 <h2 id="t-book-title" style="text-align:center;margin-top:0">Visiting &amp; Ride Booking Chart 🗺️</h2>
 <form onsubmit="submitRideChart(event)">
 <div class="booking-grid">
-<div><label id="lbl-pickup">Pickup</label><input id="b-pickup" type="text" placeholder="Malwana / Pettah" required></div>
-<div><label id="lbl-drop">Drop</label><input id="b-drop" type="text" placeholder="Colombo / BIA" required></div>
-<div><label id="lbl-date">Date</label><input id="b-date" type="date" required></div>
-<div><label id="lbl-type">Ride Type</label><select id="b-type"><option>City Tuk</option><option>Airport Transfer</option><option>Baggage Delivery</option><option>Visiting Tour</option></select></div>
-<div class="full"><label id="lbl-name">Passenger Name</label><input id="b-name" type="text" placeholder="Your name (optional)"></div>
+<div><label>Pickup</label><input id="b-pickup" type="text" placeholder="Malwana / Pettah" required></div>
+<div><label>Drop</label><input id="b-drop" type="text" placeholder="Colombo / BIA" required></div>
+<div><label>Date</label><input id="b-date" type="date" required></div>
+<div><label>Ride Type</label><select id="b-type"><option>City Tuk</option><option>Airport Transfer</option><option>Baggage Delivery</option><option>Visiting Tour</option></select></div>
+<div class="full"><label>Passenger Name</label><input id="b-name" type="text" placeholder="Your name (optional)"></div>
 </div>
 <button id="t-book-btn" type="submit" class="btn whatsapp" style="margin-top:14px">💬 Confirm Ride on WhatsApp</button>
 </form>
@@ -106,7 +103,6 @@ h1{font-size:24px;margin:12px 0 4px}h2,h3,h4{margin:16px 0 8px}p{color:var(--mut
 <tr><td>Minuwangoda ↔ Local</td><td>Baggage &amp; Ride</td><td>Negotiable</td></tr>
 </tbody></table>
 </div>
-
 <h3 id="t-area-title">Our Taxi Service Area</h3>
 <ul class="areas-3d"><li>Colombo</li><li>Pettah</li><li>Gampaha</li><li>Malwana</li><li>Minuwangoda</li></ul>
 <p id="t-intro-1">Looking for a safe, friendly and reliable three-wheeler service in Sri Lanka? Book your trip now.</p>
@@ -114,19 +110,20 @@ h1{font-size:24px;margin:12px 0 4px}h2,h3,h4{margin:16px 0 8px}p{color:var(--mut
 <p id="t-intro-3">We provide fast <strong>Colombo &amp; Gampaha tuk service</strong> 24/7.</p>
 <p>Book your ride now!👇</p>
 <a href="https://wa.me/94729997272" class="btn whatsapp">💬 WHATSAPP US</a>
-
 <h3>Taxi Details</h3>
-<div class="dispatch-banner"><img src="logo.jpg" alt="RRR Tuk Taxi"><div><span class="dispatch-pill">AAQ 4044 • PIAGGIO APE</span><div class="dispatch-title">Piaggio - ape Tuk</div><div class="dispatch-sub">Vehicle Registration: AAQ 4044</div></div></div>
-
+<div class="dispatch-banner"><img src="favicon.jpg" alt="RRR Tuk Taxi"><div><span class="dispatch-pill">AAQ 4044 • PIAGGIO APE</span><div class="dispatch-title">Piaggio - ape Tuk</div><div class="dispatch-sub">Vehicle Registration: AAQ 4044</div></div></div>
 <img src="tuk.jpg" alt="Red Blue Piaggio Auto" class="photo-3d">
 <img src="Screenshot_20261215_221605.JPG" alt="RRR Tuk Taxi" class="photo-3d">
 <img src="Screenshot_20261215_221630.jpg" alt="RRR Tuk Taxi" class="photo-3d">
-
 <h4>Driver Details</h4>
 <div class="fleet-box"><div class="fleet-heading">Fleet &amp; Driver</div>
 <div class="driver-card"><img src="driver.jpg" alt="Mohammad Raafi"><div><div style="font-weight:800;font-size:17px">MOHAMMAD RAAFI</div><div style="font-size:13px;color:#cbd5e1">Verified Piaggio Ape Driver • 10 years experience</div><div>⭐️⭐️⭐️⭐️⭐️</div></div></div></div>
 <img src="driver.jpg" alt="Driver" class="photo-3d" style="max-width:320px">
-
+<div class="card-3d" style="margin-top:22px;padding:12px">
+<h2>🛡️ Safe Ride - Driver &amp; Vehicle Details</h2>
+<img src="safety.jpg" alt="RRR Tuk Taxi Safety - Why Driver and Vehicle Details Matter" class="photo-3d" style="max-width:100%;margin-top:6px">
+<a href="tel:+94729997272" class="btn">📞 Book. Check. Ride - 072 999 7272</a>
+</div>
 <div class="card-3d" style="margin-top:22px">
 <h2>Our Services ✨</h2><hr style="border:1px solid #d4af37;width:80%">
 <div class="service-3d"><div class="service-icon">🕐</div><h3>24x7 Service</h3><p>24x7 Tuk service in Colombo &amp; Gampaha.</p></div>
@@ -135,18 +132,15 @@ h1{font-size:24px;margin:12px 0 4px}h2,h3,h4{margin:16px 0 8px}p{color:var(--mut
 <div class="service-3d"><div class="service-icon">🧳</div><h3>Baggage Transport</h3><p>Luggage loading &amp; delivery available.</p></div>
 <div class="service-3d"><div class="service-icon">🚖</div><h3>City Transfer</h3><p>Colombo, Pettah, Gampaha, Malwana, Minuwangoda.</p></div>
 </div>
-
 <div class="card-3d" style="padding:12px">
-<img src="welcome jpg.jpg" alt="Welcome" class="photo-3d">
-<img src="tours jpg.jpeg" alt="Tours" class="photo-3d">
-<img src="goods jpg.jpg" alt="Goods Transport" class="photo-3d">
+<img src="welcome%20jpg.jpg" alt="Welcome" class="photo-3d">
+<img src="tours%20jpg.jpeg" alt="Tours" class="photo-3d">
+<img src="goods%20jpg.jpg" alt="Goods Transport" class="photo-3d">
 </div>
-
-<p>Follow and Book on Facebook<br><a href="https://www.facebook.com/share/14NfzwTxDWY/piaggio">facebook.com/piaggio</a></p>
+<p>Follow and Book on Facebook<br><a href="https://www.facebook.com/share/14NfzwTxDWY/">facebook.com/RRR Tuk Taxi</a></p>
 <p>Thank you very much for following me.</p>
 <div class="footer">© 2026 PIAGGIO TUK-TUK TAXI RRR | SRI LANKA</div>
 </div>
-
 <div class="card-3d review-box">
 <h2>Share Your Reviews</h2>
 <input type="text" id="name" placeholder="your name...">
@@ -154,14 +148,10 @@ h1{font-size:24px;margin:12px 0 4px}h2,h3,h4{margin:16px 0 8px}p{color:var(--mut
 <button type="button" onclick="submitReview()" class="btn" style="background:linear-gradient(180deg,#5a9bff,#4285f4);box-shadow:0 6px 0 #2358b5">Submit</button>
 <p id="review-status" style="color:#16a34a;font-weight:bold"></p>
 </div>
-
 <div class="card-3d" style="padding:12px"><img src="banner.jpg" alt="Banner" class="photo-3d" style="margin-top:0"></div>
 </div>
-
-<!-- FLOATING BUTTONS -->
 <a href="tel:+94729997272" class="float-call">📞 Call Us</a>
 <a href="https://wa.me/94729997272" class="float-wa" aria-label="WhatsApp"> 💬 </a>
-
 <script>
 const langData={
 en:{h1:"Online 🚖 Piaggio Tuk Taxi",sub:"Colombo & Gampaha - 24/7 Available",callTitle:"Call Now",bookTitle:"Visiting & Ride Booking Chart 🗺️",bookBtn:"💬 Confirm Ride on WhatsApp",areaTitle:"Our Taxi Service Area",intro1:"Looking for a safe, friendly and reliable three-wheeler service in Sri Lanka? Book your trip now.",intro2:"Luggage loading and delivery services also available.",intro3:"We provide fast <strong>Colombo & Gampaha tuk service</strong> 24/7."},
@@ -172,17 +162,31 @@ function setLang(lang,el){document.querySelectorAll(".lang-btn").forEach(b=>b.cl
 function submitRideChart(e){e.preventDefault();const msg=encodeURIComponent(`RRR Tuk Taxi (AAQ 4044) Booking\nName: ${document.getElementById("b-name").value||"Guest"}\nType: ${document.getElementById("b-type").value}\nDate: ${document.getElementById("b-date").value}\nPickup: ${document.getElementById("b-pickup").value}\nDrop: ${document.getElementById("b-drop").value}`);window.open(`https://wa.me/94729997272?text=${msg}`,"_blank")}
 document.querySelectorAll("[data-tilt]").forEach(card=>{card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;card.style.transform=`rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`});card.addEventListener("pointerleave",()=>card.style.transform="")});
 </script>
-
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import{getFirestore,collection,addDoc}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyBivXYRH0_NlsC-zfYpDyR32gDG8z-I7l4",authDomain:"piaggio-tuk-reviews.firebaseapp.com",projectId:"piaggio-tuk-reviews",storageBucket:"piaggio-tuk-reviews.appspot.com",messagingSenderId:"353021458919",appId:"YOUR_FULL_FIREBASE_APP_ID"};
-const app=initializeApp(firebaseConfig);const db=getFirestore(app);
-window.submitReview=async function(){const name=document.getElementById("name").value.trim();const message=document.getElementById("message").value.trim();if(!name||!message){alert("Please enter both your name and review.");return}try{await addDoc(collection(db,"reviews"),{name,message,time:new Date()});document.getElementById("review-status").textContent="Review submit ஆச்சு! 🙏"}catch(err){alert("Failed to submit review. Check Firebase appId.")}};
+import{getFirestore,collection,addDoc,getDocs,query,orderBy,limit,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyBivXYRH0_NlsC-zfYpDyR32gDG8z-I7l4",authDomain:"piaggio-tuk-reviews.firebaseapp.com",projectId:"piaggio-tuk-reviews",storageBucket:"piaggio-tuk-reviews.appspot.com",messagingSenderId:"353021458919"});
+const db=getFirestore(app);
+window.submitReview=async function(){const name=document.getElementById("name").value.trim();const message=document.getElementById("message").value.trim();if(!name||!message){alert("Please enter both your name and review.");return}try{await addDoc(collection(db,"reviews"),{name,message,time:serverTimestamp()});document.getElementById("review-status").textContent="Review submit ஆச்சு! 🙏";document.getElementById("name").value="";document.getElementById("message").value=""}catch(err){alert("Review submit ஆகல, Firebase rules check பண்ணுங்க.")}};
+let vid=localStorage.getItem("rrr_id")||"V-"+Math.random().toString(36).slice(2,8).toUpperCase();
+localStorage.setItem("rrr_id",vid);
+let count=+(localStorage.getItem("rrr_count")||0)+1;
+localStorage.setItem("rrr_count",count);
+let city="",country="";
+try{const j=await(await fetch("https://ipapi.co/json/")).json();city=j.city||"";country=j.country_name||""}catch(e){}
+await addDoc(collection(db,"visitors"),{visitorId:vid,visitCount:count,time:serverTimestamp(),city,country,cameFrom:document.referrer||"WhatsApp / Direct",language:navigator.language,phoneOrPC:/Mobi|Android|iPhone/i.test(navigator.userAgent)?"📱 Phone":"💻 Computer"}).catch(()=>{});
+if(location.hash==="#rrr"){
+try{
+const snap=await getDocs(query(collection(db,"visitors"),orderBy("time","desc"),limit(200)));
+let list=[],people=new Set(),today=0;const td=new Date().toDateString();
+snap.forEach(d=>{const v=d.data();people.add(v.visitorId);const t=v.time?.toDate?v.time.toDate():new Date();if(t.toDateString()===td)today++;
+list.push(`<div style="background:#f8fafc;border-radius:16px;padding:14px;margin:10px 0"><b style="font-size:18px">${v.visitorId}</b> <span style="background:#e11d48;color:#fff;padding:3px 10px;border-radius:99px">${v.visitCount} தடவை</span><br>📍 ${v.city||""}, ${v.country||""} • ${v.phoneOrPC||""}<br>🔗 ${v.cameFrom||""}<br>🕐 ${t.toLocaleString()}</div>`)});
+document.body.innerHTML=`<div style="font-family:Arial;padding:20px;text-align:center;max-width:540px;margin:auto;background:#fff;min-height:100vh"><h2>👀 RRR Visitors</h2><div style="display:flex;gap:10px"><div style="flex:1;background:#0f172a;color:#fff;border-radius:16px;padding:16px"><div style="font-size:34px;font-weight:900">${snap.size}</div>மொத்தம் பாத்தது</div><div style="flex:1;background:#e11d48;color:#fff;border-radius:16px;padding:16px"><div style="font-size:34px;font-weight:900">${people.size}</div>ஆட்கள்</div><div style="flex:1;background:#009688;color:#fff;border-radius:16px;padding:16px"><div style="font-size:34px;font-weight:900">${today}</div>இன்னைக்கு</div></div><div style="text-align:left">${list.join("")}</div></div>`;
+}catch(e){document.body.innerHTML="<div style='font-family:Arial;padding:30px;text-align:center'><h2>👀 RRR Visitors</h2><p>List வரல ப்ரோ, Firebase Firestore rules-ல visitors read allow பண்ணணும்.</p></div>"}
+}
 </script>
-
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"RRR Tuk Taxi Service","image":"https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/logo.jpg","telephone":"+94729997272","priceRange":"Negotiable","address":{"@type":"PostalAddress","streetAddress":"18/A Raxapana","addressLocality":"Malwana","postalCode":"11670","addressRegion":"Western Province","addressCountry":"LK"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"15"}}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"RRR Tuk Taxi Service","image":"https://arafee656-arch.github.io/Piaggio-taxi-tuk-rrr/favicon.jpg","telephone":"+94729997272","priceRange":"Negotiable","address":{"@type":"PostalAddress","streetAddress":"18/A Raxapana","addressLocality":"Malwana","postalCode":"11670","addressRegion":"Western Province","addressCountry":"LK"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"15"}}
 </script>
 </body>
 </html>
